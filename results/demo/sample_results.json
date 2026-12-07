@@ -1,0 +1,136 @@
+{
+  "metadata": {
+    "task": "demo_task",
+    "model": "mock-gpt-4",
+    "n_runs": 5,
+    "n_agents": 3
+  },
+  "results": [
+    {
+      "experiment_id": "exp_000",
+      "task_name": "demo_task",
+      "timestamp": "2024-12-05T10:00:00",
+      "n_agents": 3,
+      "model": "gpt-4",
+      "total_beliefs": 3,
+      "detected_inconsistencies": [
+        {
+          "type": "inc_0"
+        }
+      ],
+      "runtime_ms": 100.0,
+      "api_calls": 3,
+      "total_tokens": 400,
+      "total_cost_usd": 0.01,
+      "true_inconsistencies": 1,
+      "false_positives": null,
+      "false_negatives": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "metadata": {}
+    },
+    {
+      "experiment_id": "exp_001",
+      "task_name": "demo_task",
+      "timestamp": "2024-12-05T10:00:00",
+      "n_agents": 3,
+      "model": "gpt-4",
+      "total_beliefs": 4,
+      "detected_inconsistencies": [
+        {
+          "type": "inc_1"
+        }
+      ],
+      "runtime_ms": 110.0,
+      "api_calls": 3,
+      "total_tokens": 450,
+      "total_cost_usd": 0.011,
+      "true_inconsistencies": 1,
+      "false_positives": null,
+      "false_negatives": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "metadata": {}
+    },
+    {
+      "experiment_id": "exp_002",
+      "task_name": "demo_task",
+      "timestamp": "2024-12-05T10:00:00",
+      "n_agents": 3,
+      "model": "gpt-4",
+      "total_beliefs": 5,
+      "detected_inconsistencies": [
+        {
+          "type": "inc_2"
+        }
+      ],
+      "runtime_ms": 120.0,
+      "api_calls": 3,
+      "total_tokens": 500,
+      "total_cost_usd": 0.012,
+      "true_inconsistencies": 1,
+      "false_positives": null,
+      "false_negatives": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "metadata": {}
+    },
+    {
+      "experiment_id": "exp_003",
+      "task_name": "demo_task",
+      "timestamp": "2024-12-05T10:00:00",
+      "n_agents": 3,
+      "model": "gpt-4",
+      "total_beliefs": 6,
+      "detected_inconsistencies": [
+        {
+          "type": "inc_3"
+        }
+      ],
+      "runtime_ms": 130.0,
+      "api_calls": 3,
+      "total_tokens": 550,
+      "total_cost_usd": 0.013000000000000001,
+      "true_inconsistencies": 1,
+      "false_positives": null,
+      "false_negatives": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "metadata": {}
+    },
+    {
+      "experiment_id": "exp_004",
+      "task_name": "demo_task",
+      "timestamp": "2024-12-05T10:00:00",
+      "n_agents": 3,
+      "model": "gpt-4",
+      "total_beliefs": 7,
+      "detected_inconsistencies": [
+        {
+          "type": "inc_4"
+        }
+      ],
+      "runtime_ms": 140.0,
+      "api_calls": 3,
+      "total_tokens": 600,
+      "total_cost_usd": 0.014,
+      "true_inconsistencies": 1,
+      "false_positives": null,
+      "false_negatives": null,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "metadata": {}
+    }
+  ],
+  "summary": {
+    "total_runtime_ms": 600.0,
+    "total_tokens": 2500,
+    "total_cost_usd": 0.06,
+    "avg_precision": 1.0
+  }
+}

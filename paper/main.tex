@@ -1,0 +1,728 @@
+\documentclass{article}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{natbib}
+
+% Theorems
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+% Title and authors
+\title{Cycle Consistency Verification for Multi-Agent LLM Systems}
+
+\author{
+    Anonymous Authors \\
+    \textit{Under Review}
+}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Large Language Model (LLM) agents increasingly operate in multi-agent systems where collective reasoning requires maintaining consistency across interdependent beliefs. When multiple agents provide independent judgments about pairwise relationships (e.g., agreement/disagreement, similarity/dissimilarity), these binary reports must satisfy global consistency constraints to ensure sound collective conclusions. \textbf{Important}: The cycle consistency constraint applies when the relation is intended to represent equality or inequality of a shared binary state. Merely binary classifier output does not guarantee applicability---some relations may be genuinely non-transitive (e.g., visual similarity). Traditional pairwise consistency checks fail to detect higher-order inconsistencies that emerge only when considering cycles of three or more agents. We introduce the \textit{Independent Report Consistency Model}, a graph-theoretic framework that verifies whether independent binary reports admit a consistent explanatory assignment. We prove that reports are consistent if and only if the XOR sum around every cycle equals zero (Theorem~\ref{thm:cycle-consistency}), and provide an efficient $O(|V|+|E|)$ spanning tree algorithm for verification. Our approach detects cycle-based inconsistencies that pairwise methods miss and provides efficient verification through optimized graph traversal. We demonstrate the framework on a 4-agent scenario with designed parity reports that illustrate cycle-based inconsistency detection. Our framework bridges classical coding theory with modern multi-agent AI systems, providing a foundation for actionable verification in LLM-based reasoning.
+\end{abstract}
+
+\section{Introduction}
+
+The proliferation of Large Language Model (LLM) agents has catalyzed a new paradigm in multi-agent systems, enabling collaborative reasoning, consensus formation, and distributed decision-making at unprecedented scale~\cite{xi2023rise,wang2023survey,du2023improving}. Contemporary applications---from multi-hop question answering to scientific discovery and collaborative planning---require multiple LLM agents to simultaneously reason about shared domains while maintaining consistency across interdependent reasoning chains. Each agent independently forms beliefs about the problem space, yet these beliefs must cohere globally to ensure sound collective conclusions.
+
+However, verifying consistency in such systems presents a fundamental challenge. When external judges evaluate pairwise relationships between agents' outputs---determining whether Agent A and Agent B fundamentally agree or disagree---the resulting binary reports may appear locally plausible yet harbor global contradictions. Consider four agents reasoning about a proposition: external judges determine that A agrees with B, B agrees with C, C agrees with D, yet D disagrees with A. Each individual judgment seems reasonable in isolation, yet their combination is logically impossible---if A, B, and C all agree, and C agrees with D, then D must agree with A by transitivity. Such \textbf{cycle-based inconsistencies} cannot be detected by examining pairs in isolation; they emerge only when considering the \textit{global graph structure} of agent relationships.
+
+This challenge arises naturally in multi-agent LLM workflows:
+\begin{itemize}
+    \item \textbf{Consensus formation}: Multiple agents evaluate a proposition; judges determine pairwise agreement/disagreement to identify converged subgroups
+    \item \textbf{Semantic similarity}: Agents produce text outputs; automated metrics classify pairs as similar/dissimilar for clustering
+    \item \textbf{Belief alignment}: Agents answer questions; external validators determine whether pairs hold compatible positions
+    \item \textbf{Collaborative reasoning}: Agents contribute to a shared plan; judges identify conflicting vs. compatible sub-plans
+\end{itemize}
+
+In each scenario, independent binary reports about pairwise relationships form a graph over agents. The critical insight is that these reports must satisfy \textit{cycle consistency}: traversing any cycle and XOR-ing the edge reports must yield zero. Violations indicate potential judgment extraction errors, adversarial manipulation, or semantic ambiguity. However, inconsistency detection alone does not diagnose the root cause---some relations may be genuinely non-transitive (e.g., visual similarity). Our framework provides a first-stage filter: flag inconsistent report sets for further investigation before proceeding with aggregation or consensus protocols.
+
+\textbf{Our Contribution: Independent Report Consistency Model.} We introduce a graph-theoretic framework for verifying consistency of independent binary reports. Given a set of agents and binary judgments about pairwise relationships (encoded as 0 or 1), we formalize the question: \textit{Do these reports admit a consistent explanatory assignment of internal states to agents?} We prove (Theorem~\ref{thm:cycle-consistency}) that reports are consistent if and only if the XOR sum around every cycle equals zero, and provide an efficient $O(|V|+|E|)$ spanning tree algorithm for verification.
+
+Our framework provides:
+\begin{enumerate}
+    \item \textbf{Complete cycle detection}: Identifies all inconsistencies arising from graph cycles, which pairwise methods miss by construction
+    \item \textbf{Conflict witnesses}: Localizes contradictions to specific cycles, enabling targeted resolution
+    \item \textbf{Efficient verification}: Linear-time algorithm via spanning tree traversal, scaling to realistic agent populations
+    \item \textbf{Proof-of-concept demonstration}: Illustrated on a 4-agent scenario with designed reports that exhibit cycle-based inconsistency
+\end{enumerate}
+
+\textbf{Connection to Established Theory.} The cycle consistency criterion is well-known in coding theory as the parity-check condition for linear codes over $\mathbb{Z}_2$, and in graph theory as structural balance for signed graphs~\cite{harary1953notion,cartwright1956structural}. With $y_{ij}=1$ representing negative edges, our XOR condition is equivalent to requiring an even number of negative edges per cycle. Our contribution is not the mathematical result itself, but its \textbf{application to multi-agent LLM systems}: demonstrating that classical graph-theoretic verification can detect inconsistencies in natural language judgments. This bridges established theory with modern AI reasoning systems.
+
+\textbf{Scope and Limitations.} Our framework verifies \textit{report consistency}---whether independent binary judgments satisfy global cycle constraints. This is a necessary sanity check, but insufficient on its own: (1) inconsistent reports may arise from genuine non-transitive relations (e.g., visual similarity) rather than errors, (2) consistent reports may still misrepresent agent beliefs due to extraction failures, and (3) our method does not verify multi-valued judgments or arbitrary domain constraints. We recommend a two-stage pipeline: (1) check report consistency using our framework as a first filter, then (2) apply domain-specific validators and human review on flagged inconsistencies to determine root causes.
+
+\subsection{Contributions}
+
+Our work makes the following contributions:
+
+\begin{enumerate}
+    \item \textbf{Theoretical Framework}: We formalize independent report consistency as a graph problem, proving that cycle XOR sums characterize global consistency for arbitrary graphs and efficient triangle checking suffices for complete graphs (Section~\ref{sec:framework}).
+    
+    \item \textbf{Efficient Algorithm}: We provide an $O(|V|+|E|)$ spanning tree algorithm for verification, with correctness proof via fundamental cycle basis and practical optimizations (Section~\ref{sec:framework}).
+    
+    \item \textbf{Demonstration}: We illustrate the framework on a 4-agent scenario with designed parity reports, showing how the algorithm detects cycle-based inconsistencies and identifies witness edges (Section~\ref{sec:experiments}).
+    
+    \item \textbf{Mathematical Validation}: We provide comprehensive test coverage (exhaustive K₄ enumeration and counterexample validation) confirming algorithmic correctness and scope boundaries (supporting materials).
+    
+    \item \textbf{Open Implementation}: We release a reference implementation with comprehensive documentation and reproducible examples.
+\end{enumerate}
+
+\section{Related Work}
+
+Our work bridges three research communities: multi-agent LLM systems, graph-theoretic verification, and formal consistency checking. We position our contribution at this intersection and address a gap that existing work has not tackled: detecting cycle-based inconsistencies in independent binary reports from LLM judgments.
+
+\subsection{Multi-Agent LLM Systems}
+
+The rapid advancement of Large Language Models has catalyzed extensive research into multi-agent architectures~\cite{xi2023rise,wang2023survey}. Recent comprehensive surveys~\cite{guo2024llm,li2024survey} document over 100 frameworks for LLM-based multi-agent systems, spanning domains from collaborative reasoning to world simulation. However, these systems predominantly focus on \textit{task performance} rather than \textit{consistency guarantees}.
+
+\textbf{Debate and Collaboration Mechanisms.} Multi-agent debate has emerged as a promising approach for improving LLM factuality and reasoning~\cite{du2023improving,liang2023encouraging}. Du et al.~\cite{du2023improving} demonstrate that iterative debate between agents improves performance on reasoning tasks, while Liang et al.~\cite{liang2023encouraging} show that multi-perspective debate encourages divergent thinking. AgentVerse~\cite{chen2024agentverse} provides a general framework for multi-agent collaboration with emergent behaviors. Yet these works assume that agent beliefs will converge to consistency through interaction, without formal verification mechanisms.
+
+\textbf{Coordination and Tool Sharing.} Recent work addresses practical coordination challenges in multi-agent systems. Chang et al. propose SagaLLM, which provides transaction guarantees for multi-agent planning through compensable execution and workflow-level consistency~\cite{sagallm2024}. Work on multi-agent tool sharing examines task allocation and concurrent access coordination~\cite{toolsharing2024}, but focuses on resource contention rather than logical consistency. Our work complements these efforts by providing a formal framework for detecting belief inconsistencies that coordination mechanisms alone cannot resolve.
+
+\textbf{The Consistency Gap.} While coordination mechanisms ensure agents can work together, they do not guarantee that pairwise judgments about agent agreement are mutually consistent. An agent system may successfully coordinate while producing contradictory pairwise similarity assessments. Existing architectures lack principled methods for detecting such inconsistencies, particularly cycle-based contradictions that only emerge when considering paths of three or more judgments.
+
+\subsection{Belief Revision and Multi-Agent Consistency}
+
+Classical work on belief revision~\cite{gardenfors1988knowledge,alchourron1985logic} provides logical frameworks for updating beliefs while maintaining consistency in single-agent settings. Extensions to multi-agent systems~\cite{fagin1995reasoning,van2007dynamic} introduce epistemic logics that reason about agents' knowledge and beliefs, enabling formal analysis of common knowledge and distributed protocols.
+
+\textbf{Pairwise Verification Limitations.} Traditional multi-agent belief revision relies on pairwise consistency checks: for every pair of agents $(i,j)$, verify that their beliefs $b_i$ and $b_j$ are compatible~\cite{fagin1995reasoning}. Fisher~\cite{fisher1997formal} pioneered the use of temporal belief logics for formal specification and verification of multi-agent systems, but the verification procedures remain pairwise. Recent work on belief-based programs~\cite{liu2025belief} and epistemic planning~\cite{thielscher2026belief} continues this tradition, checking consistency through pairwise modal accessibility relations.
+
+\textbf{Cycle-Based Constraints.} The fundamental limitation of pairwise approaches is their inability to detect \textit{cycle inconsistencies}---contradictions that only manifest when following a chain of pairwise judgments that returns to the starting point. For example, if Alice agrees with Bob, Bob agrees with Charlie, and Charlie agrees with Diana, then logically Diana should agree with Alice. A judgment claiming Diana disagrees with Alice would be inconsistent, yet this contradiction is invisible to pairwise checks. Our work addresses this gap by introducing a graph-theoretic framework that verifies global cycle constraints in $O(|V|+|E|)$ time.
+
+\subsection{Graph-Theoretic Verification and Coding Theory}
+
+Graph-based consistency verification has a rich history in distributed systems and coding theory. The cycle consistency condition we employ is well-known in coding theory~\cite{mackay2003information} as the parity-check condition for linear codes over $\mathbb{Z}_2$.
+
+\textbf{Cycle Bases and Fundamental Cycles.} Graph theory provides efficient algorithms for identifying cycle bases and checking cycle properties~\cite{berge1962theory,diestel2017graph}. The fundamental cycle basis associated with a spanning tree enables complete cycle verification in linear time. While these techniques are classical, their application to multi-agent LLM consistency is novel.
+
+\textbf{Coding Theory and Parity Checks.} In error-correcting codes, codewords must satisfy parity-check equations that correspond to cycle constraints in the code's Tanner graph~\cite{mackay2003information}. Our framework applies this algebraic structure to a new domain: verifying that pairwise agreement judgments from LLM systems are logically consistent. The key difference is that we extract reports from semantic natural language judgments rather than transmitting structured codewords.
+
+\textbf{Distributed Consensus.} Classical consensus protocols~\cite{lamport1998part,ongaro2014search} ensure agreement among distributed processes. While these protocols focus on \textit{achieving} consensus through message passing, our work addresses \textit{verifying} consistency of independent reports after they have been collected. This verification is complementary to consensus mechanisms and can serve as a quality control layer.
+
+\subsection{Constraint Satisfaction and Verification}
+
+Constraint satisfaction problems (CSP) are foundational in AI~\cite{rossi2006handbook}, providing declarative frameworks for modeling and solving combinatorial problems. Distributed CSP~\cite{yokoo2000distributed} extends this to multi-agent settings where constraints span multiple agents' decision variables.
+
+\textbf{Verification vs. Propagation.} Traditional distributed CSP focuses on \textit{constraint propagation}---iteratively refining variable domains until a solution is found or inconsistency detected. While effective for combinatorial problems, these methods assume constraints are explicitly declared. In LLM-based systems, consistency constraints are \textit{implicit}---embedded in the graph structure of pairwise reports. Moreover, standard CSP verification checks consistency by attempting to construct satisfying assignments, which scales exponentially with the number of agents. Our graph-theoretic approach provides a unified view that detects inconsistencies through cycle checking rather than exhaustive search.
+
+\textbf{Model Checking Multi-Agent Systems.} Formal verification via model checking~\cite{fisher1997formal,huang2026trust} provides automated procedures for verifying temporal and epistemic properties of multi-agent systems. However, model checking typically requires finite state spaces and struggles with the continuous, high-dimensional belief spaces produced by LLMs. Our approach operates directly on discrete belief assignments, making verification tractable for realistic agent counts.
+
+\subsection{Positioning Our Contribution}
+
+Our work makes three key advances over existing approaches:
+
+\begin{enumerate}
+    \item \textbf{Beyond Pairwise Verification}: While existing multi-agent systems verify consistency through pairwise checks, we provide a framework that detects cycle-based inconsistencies through graph-theoretic verification. A 4-cycle inconsistency (Alice-Bob-Charlie-Diana-Alice) is invisible to any pairwise checker.
+    
+    \item \textbf{Bridge Classical Theory to LLM Systems}: We apply the well-known cycle consistency criterion from coding theory to a new domain: verifying natural language judgments from LLM systems. The novelty is in extraction (mapping semantic judgments to binary reports) and demonstrating that graph-theoretic verification can detect inconsistencies that pairwise methods miss.
+    
+    \item \textbf{Demonstration of Detection Mechanism}: We illustrate how cycle inconsistencies manifest in multi-agent scenarios through a designed 4-agent example. Future validation will establish whether detected inconsistencies correspond to genuine errors in real LLM judgments.
+\end{enumerate}
+
+To our knowledge, this is the first work applying graph-theoretic cycle verification to detect inconsistencies in multi-agent LLM judgment systems, bridging classical coding theory with modern multi-agent AI architectures.
+
+\section{Framework: Independent Report Consistency}
+\label{sec:framework}
+
+We introduce a graph-theoretic framework for verifying consistency of \textit{independent binary reports} in multi-agent LLM systems. The key insight is that pairwise agreement/disagreement judgments must satisfy global cycle constraints to be logically consistent, and these constraints can be verified efficiently using graph algorithms.
+
+\subsection{Motivation and Problem Setup}
+
+Consider a multi-agent system where agents independently form judgments about shared propositions. Rather than observing agents' internal states directly, we collect \textit{pairwise reports}: for each pair of agents $(i,j)$, we obtain a binary judgment $y_{ij} \in \{0,1\}$ indicating whether they \textbf{agree} ($y_{ij}=0$) or \textbf{disagree} ($y_{ij}=1$) on the proposition.
+
+These reports can arise from multiple sources:
+\begin{itemize}
+    \item \textbf{External judges}: Third-party LLMs evaluate agent responses and determine agreement/disagreement
+    \item \textbf{Self-reports}: Agents directly compare their beliefs and report pairwise alignment
+    \item \textbf{Semantic similarity}: Automated metrics (embedding distance, logical equivalence) produce binary classifications
+\end{itemize}
+
+\textbf{The Consistency Problem.} Given a collection of binary reports $\{y_{ij}\}$ for pairs of agents, we ask: \textit{Is there an assignment of internal states to agents that explains all reports consistently?}
+
+Formally, we seek an assignment $x: V \to \{0,1\}$ such that for every reported pair $(i,j)$:
+\[
+y_{ij} = x_i \oplus x_j
+\]
+where $\oplus$ denotes XOR (addition modulo 2). If such an assignment exists, the reports are \textit{consistent}; otherwise, they contain logical contradictions.
+
+\textbf{Why This Matters.} Inconsistent reports indicate errors in judgment extraction, adversarial manipulation, or fundamental disagreements about the problem structure. Detecting inconsistencies enables:
+\begin{itemize}
+    \item \textbf{Quality control}: Identify unreliable judges or extraction methods
+    \item \textbf{Conflict localization}: Pinpoint which pairwise judgments contradict each other
+    \item \textbf{Trust assessment}: Verify that multi-agent reasoning chains are internally coherent
+\end{itemize}
+
+\subsection{Mathematical Framework}
+
+We model the multi-agent system as an undirected graph $G = (V, E)$ where vertices $V = \{1, 2, \ldots, n\}$ represent agents and edges $E$ represent pairs for which reports are available.
+
+\begin{definition}[Independent Binary Reports]
+\label{def:independent-reports}
+A collection of \textit{independent binary reports} on graph $G = (V,E)$ is a function:
+\[
+y: E \to \{0,1\}
+\]
+assigning each edge $(i,j) \in E$ a binary value $y_{ij}$ representing agreement ($0$) or disagreement ($1$) between agents $i$ and $j$.
+\end{definition}
+
+\begin{definition}[Consistent Reports]
+\label{def:consistent-reports}
+Reports $y$ are \textit{consistent} if there exists a state assignment $x: V \to \{0,1\}$ such that:
+\[
+\forall (i,j) \in E: \quad y_{ij} = x_i \oplus x_j
+\]
+Such an assignment $x$ is called an \textit{explanatory assignment}.
+\end{definition}
+
+\textbf{Key Observation.} If reports are consistent, any two explanatory assignments differ by a global flip: if $x$ satisfies the reports, so does $\bar{x}$ (where $\bar{x}_i = 1 - x_i$ for all $i$). Thus consistency is a structural property independent of the choice of reference state.
+
+\subsection{Cycle Consistency Criterion}
+
+The fundamental result connecting graph structure to report consistency is the \textit{cycle XOR criterion}, well-known in coding theory~\cite{mackay2003information} and graph theory~\cite{west2001introduction}.
+
+\begin{theorem}[Cycle Consistency for Arbitrary Graphs]
+\label{thm:cycle-consistency}
+Let $G = (V,E)$ be a connected graph and $y: E \to \{0,1\}$ a collection of binary reports. Then $y$ is consistent if and only if for every cycle $C = (v_1, v_2, \ldots, v_k, v_1)$ in $G$:
+\[
+\bigoplus_{(v_i, v_{i+1}) \in C} y_{v_i v_{i+1}} = 0
+\]
+where indices are taken modulo $k$.
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+(\textbf{Necessity}) If reports are consistent, there exists $x: V \to \{0,1\}$ with $y_{ij} = x_i \oplus x_j$ for all edges. For any cycle $C = (v_1, \ldots, v_k, v_1)$:
+\begin{align*}
+\bigoplus_{i=1}^k y_{v_i v_{i+1}} &= \bigoplus_{i=1}^k (x_{v_i} \oplus x_{v_{i+1}}) \\
+&= (x_{v_1} \oplus x_{v_2}) \oplus (x_{v_2} \oplus x_{v_3}) \oplus \cdots \oplus (x_{v_k} \oplus x_{v_1}) \\
+&= 0
+\end{align*}
+by telescoping cancellation (each $x_{v_i}$ appears exactly twice).
+
+(\textbf{Sufficiency}) If all cycles have XOR zero, we construct an explanatory assignment via spanning tree. Choose arbitrary root $r \in V$, set $x_r = 0$. For each vertex $v$ reachable from $r$ via path $P = (r = u_0, u_1, \ldots, u_m = v)$, define:
+\[
+x_v = \bigoplus_{i=0}^{m-1} y_{u_i u_{i+1}}
+\]
+This is well-defined: if two paths $P, P'$ reach $v$, their concatenation $P \cup P'^{-1}$ forms a cycle, so the cycle condition ensures both paths yield the same $x_v$. By construction, $y_{ij} = x_i \oplus x_j$ for all $(i,j) \in E$.
+\end{proof}
+
+This result is foundational: it reduces the global consistency problem to checking local cycle constraints. For complete graphs $K_n$ (where all pairwise reports are available), we have the following corollary.
+
+\begin{proposition}[Triangle Criterion for Complete Graphs]
+\label{prop:triangle-complete}
+For a complete graph $K_n$ with binary reports $y: E \to \{0,1\}$, the reports are consistent if and only if for every triangle $(i,j,k)$:
+\[
+y_{ij} \oplus y_{jk} \oplus y_{ki} = 0
+\]
+\end{proposition}
+
+\begin{proof}
+Every cycle in $K_n$ is a sum (mod 2) of triangles. By Theorem~\ref{thm:cycle-consistency}, reports are consistent iff all cycles have XOR zero. Since triangle XOR implies cycle XOR, checking triangles suffices for complete graphs.
+\end{proof}
+
+\textbf{Warning: Triangle Checking Is Insufficient for General Graphs.} While triangles suffice for $K_n$, they \textit{fail} for sparse graphs. Consider the 4-cycle $C_4$ with vertices $\{1,2,3,4\}$ and reports:
+\[
+y_{12} = 0, \quad y_{23} = 0, \quad y_{34} = 0, \quad y_{41} = 1
+\]
+This graph contains \textit{zero triangles}, yet the cycle XOR is $0 \oplus 0 \oplus 0 \oplus 1 = 1 \neq 0$, indicating inconsistency. Triangle-based verification would falsely report consistency. This underscores the necessity of Theorem~\ref{thm:cycle-consistency} for arbitrary graphs.
+
+\subsection{Efficient Verification Algorithm}
+
+Theorem~\ref{thm:cycle-consistency} immediately suggests an algorithm: enumerate all cycles and check XOR conditions. However, this is computationally prohibitive for dense graphs (exponentially many cycles). We develop an efficient $O(|V| + |E|)$ algorithm based on spanning tree construction.
+
+\begin{algorithm}[t]
+\caption{Spanning Tree Consistency Verification}
+\label{alg:spanning-tree}
+\begin{algorithmic}[1]
+\Require Connected graph $G = (V,E)$, reports $y: E \to \{0,1\}$
+\Ensure \texttt{(consistent, witness)} where witness is explanatory assignment or conflict cycle
+\State Choose root vertex $r \in V$, set $x_r \gets 0$
+\State Initialize $T \gets \emptyset$ (spanning tree edges), $\text{visited} \gets \{r\}$
+\State Initialize queue $Q \gets [r]$
+\While{$Q \neq \emptyset$}
+    \State $u \gets Q.\text{dequeue}()$
+    \For{each neighbor $v$ of $u$ with edge $(u,v) \in E$}
+        \If{$v \notin \text{visited}$}
+            \State $x_v \gets x_u \oplus y_{uv}$ \Comment{Assign state via tree path}
+            \State $T \gets T \cup \{(u,v)\}$
+            \State $\text{visited} \gets \text{visited} \cup \{v\}$
+            \State $Q.\text{enqueue}(v)$
+        \EndIf
+    \EndFor
+\EndWhile
+\For{each non-tree edge $(u,v) \in E \setminus T$} \Comment{Verify back edges}
+    \If{$y_{uv} \neq x_u \oplus x_v$}
+        \State \Return (\texttt{false}, cycle formed by $(u,v)$ and tree path $u \leadsto v$)
+    \EndIf
+\EndFor
+\State \Return (\texttt{true}, $x$)
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Correctness.} The algorithm constructs a spanning tree $T$ and assigns states via tree paths (lines 1--12). For tree edges, $y_{uv} = x_u \oplus x_v$ by construction. Non-tree edges form cycles with the tree; checking these edges (lines 13--16) verifies all fundamental cycles (a basis for the cycle space). By Theorem~\ref{thm:cycle-consistency}, this suffices for full consistency.
+
+\textbf{Complexity.} BFS constructs the spanning tree in $O(|V| + |E|)$. Checking $|E| - |V| + 1$ non-tree edges requires $O(|E|)$ time. Total: $\mathbf{O(|V| + |E|)}$.
+
+\textbf{Complete Graphs.} For $K_n$, all pairwise reports are available ($|E| = \binom{n}{2}$), yielding $O(n^2)$ complexity. The triangle criterion (Proposition~\ref{prop:triangle-complete}) provides an alternative: check all $\binom{n}{3}$ triangles, also $O(n^3)$ worst-case but with better constants for small inconsistencies.
+
+\subsection{Worked Example: Four-Agent Cycle}
+
+We illustrate the framework with a concrete example from multi-agent LLM validation.
+
+\textbf{Setup.} Four agents $\{\text{Alice}, \text{Bob}, \text{Charlie}, \text{Diana}\}$ independently evaluate a proposition: ``AI systems will achieve human-level reasoning within 5 years.'' External judges (or automated similarity metrics) determine pairwise agreement/disagreement, producing binary reports.
+
+\textbf{Collected Reports:}
+\begin{align*}
+y_{\text{AB}} &= 0 \quad \text{(Alice and Bob agree)} \\
+y_{\text{BC}} &= 0 \quad \text{(Bob and Charlie agree)} \\
+y_{\text{CD}} &= 0 \quad \text{(Charlie and Diana agree)} \\
+y_{\text{DA}} &= 1 \quad \text{(Diana and Alice disagree)}
+\end{align*}
+
+\textbf{Consistency Check.} Consider the 4-cycle $(\text{Alice}, \text{Bob}, \text{Charlie}, \text{Diana}, \text{Alice})$. The cycle XOR is:
+\[
+y_{\text{AB}} \oplus y_{\text{BC}} \oplus y_{\text{CD}} \oplus y_{\text{DA}} = 0 \oplus 0 \oplus 0 \oplus 1 = 1 \neq 0
+\]
+By Theorem~\ref{thm:cycle-consistency}, the reports are \textbf{inconsistent}. No assignment of internal states $x_{\text{Alice}}, x_{\text{Bob}}, x_{\text{Charlie}}, x_{\text{Diana}} \in \{0,1\}$ can explain all four reports simultaneously.
+
+\textbf{Conflict Witness.} The algorithm (Algorithm~\ref{alg:spanning-tree}) pinpoints the contradiction:
+\begin{enumerate}
+    \item Build spanning tree via BFS from Alice ($x_{\text{Alice}}=0$). In the complete graph K₄, all three other agents are direct neighbors of Alice at distance 1. The BFS assigns:
+    \begin{itemize}
+        \item $x_{\text{Bob}} = x_{\text{Alice}} \oplus y_{\text{AB}} = 0 \oplus 0 = 0$
+        \item $x_{\text{Charlie}} = x_{\text{Alice}} \oplus y_{\text{AC}} = 0 \oplus 0 = 0$
+        \item $x_{\text{Diana}} = x_{\text{Alice}} \oplus y_{\text{AD}} = 0 \oplus 1 = 1$
+    \end{itemize}
+    The spanning tree consists of edges $(\text{Alice}, \text{Bob})$, $(\text{Alice}, \text{Charlie})$, $(\text{Alice}, \text{Diana})$.
+    
+    \item Check non-tree edges (back-edges forming fundamental cycles):
+    \begin{itemize}
+        \item Edge $(\text{Bob}, \text{Charlie})$: Expected $y_{\text{BC}}=0$, computed $x_{\text{Bob}} \oplus x_{\text{Charlie}} = 0 \oplus 0 = 0$ \checkmark
+        \item Edge $(\text{Charlie}, \text{Diana})$: Expected $y_{\text{CD}}=0$, computed $x_{\text{Charlie}} \oplus x_{\text{Diana}} = 0 \oplus 1 = 1$ \textbf{Contradiction!}
+        \item Edge $(\text{Diana}, \text{Bob})$: Expected $y_{\text{DB}}=1$, computed $x_{\text{Diana}} \oplus x_{\text{Bob}} = 1 \oplus 0 = 1$ \checkmark
+    \end{itemize}
+    
+    \item The witness cycle is the triangle $(\text{Alice}, \text{Charlie}, \text{Diana}, \text{Alice})$:
+    \[
+    y_{\text{AC}} \oplus y_{\text{CD}} \oplus y_{\text{DA}} = 0 \oplus 0 \oplus 1 = 1 \neq 0
+    \]
+\end{enumerate}
+
+\textbf{Interpretation.} This inconsistency reveals a logical contradiction: if Alice and Charlie agree ($y_{\text{AC}}=0$), and Charlie and Diana agree ($y_{\text{CD}}=0$), then by transitivity Alice and Diana should agree. But the report claims they disagree ($y_{\text{DA}}=1$). The witness triangle $(\text{Alice}, \text{Charlie}, \text{Diana})$ localizes the contradiction.
+
+\textbf{Caveat on witness uniqueness}: The witness edge is not diagnostic of error source. In this 4-cycle, flipping \textit{any single edge} would satisfy the XOR constraint. The algorithm flags $(\text{Charlie}, \text{Diana})$ due to the specific BFS tree construction, but all four edges are equally suspect. Root cause determination requires domain knowledge and human review.
+
+\textbf{Why Pairwise Methods Fail.} Examining each report individually:
+\begin{itemize}
+    \item $y_{\text{AB}}=0$: Plausible (both could support the proposition)
+    \item $y_{\text{BC}}=0$: Plausible
+    \item $y_{\text{CD}}=0$: Plausible (Diana might lean toward agreement)
+    \item $y_{\text{DA}}=1$: Plausible in isolation (Diana expresses uncertainty)
+\end{itemize}
+Each pairwise judgment appears reasonable, yet their \textit{combination} is logically impossible. Only checking the cycle structure reveals the inconsistency---this is why higher-order verification is essential.
+
+\subsection{Connection to Coding Theory}
+
+The cycle consistency criterion (Theorem~\ref{thm:cycle-consistency}) is well-established in coding theory as the \textit{parity-check condition} for linear codes over $\mathbb{Z}_2$, and in graph theory as structural balance for signed graphs~\cite{harary1953notion}. Our contribution is demonstrating that this classical criterion applies to multi-agent LLM systems:
+
+\begin{itemize}
+    \item \textbf{Novel domain}: Verifying consistency of natural language judgments extracted from LLM outputs
+    \item \textbf{Practical detection}: Identifying cycle-based inconsistencies that pairwise methods miss
+    \item \textbf{Conflict localization}: Using graph structure to identify witness cycles for targeted review
+\end{itemize}
+
+This bridges established graph theory with modern multi-agent AI, providing a foundation for quality control in LLM-based collective reasoning.
+
+\subsection{Scope and Limitations}
+
+Our framework verifies \textit{report consistency}---whether pairwise agreement/disagreement judgments satisfy global cycle constraints. This applies when:
+
+\begin{itemize}
+    \item \textbf{Binary reports}: Judgments reduce to agree/disagree (or similar/dissimilar)
+    \item \textbf{Independent extraction}: Reports are collected without enforcing consistency
+    \item \textbf{Graph structure}: Pairs form a connected graph (not necessarily complete)
+\end{itemize}
+
+\textbf{What It Does NOT Verify:}
+\begin{itemize}
+    \item \textbf{Semantic correctness}: Consistent reports may still misrepresent agents' true positions
+    \item \textbf{Multi-valued judgments}: Ratings like ``strongly agree/neutral/disagree'' require extensions beyond $\mathbb{Z}_2$
+    \item \textbf{Arbitrary constraints}: Domain-specific rules (e.g., ``at least 2 agents must agree'') need additional checking
+\end{itemize}
+
+Our method is a \textit{necessary sanity check}: inconsistent reports indicate extraction errors or adversarial manipulation, while consistent reports enable further semantic analysis. For hybrid verification, we recommend: (1) check report consistency using our framework, then (2) apply domain-specific validators on the resulting explanatory assignment.
+
+\section{Demonstration: Cycle Inconsistency Detection}
+\label{sec:experiments}
+
+We demonstrate the Independent Report Consistency Model through a designed example showing how cycle-based verification detects inconsistencies that pairwise methods miss. This illustrates the framework's core mechanism before deployment to real multi-agent systems.
+
+\subsection{Experimental Design}
+
+\textbf{Scenario.} We design a 4-agent example where agents (Alice, Bob, Charlie, Diana) have stances on a proposition: ``AI systems will achieve human-level reasoning within 5 years.'' We construct parity reports that create a subtle cycle inconsistency.
+
+\textbf{Report Construction.} For each pair of agents $(i,j)$, we define a binary report:
+\begin{itemize}
+    \item $y_{ij} = 0$ if the judge determines the agents \textbf{fundamentally agree}
+    \item $y_{ij} = 1$ if the judge determines the agents \textbf{fundamentally disagree}
+\end{itemize}
+
+This construction mimics real multi-agent workflows where semantic similarity metrics or LLM-based comparators produce pairwise alignment scores.
+
+\textbf{Verification.} We apply Algorithm~\ref{alg:spanning-tree} to check consistency of the reports and demonstrate how conflict witnesses localize inconsistencies to specific edges.
+
+\subsection{Example 1: C₄ Cycle Inconsistency}
+
+\textbf{Setup.} Four agents $\{\text{Alice}, \text{Bob}, \text{Charlie}, \text{Diana}\}$ independently evaluate a proposition: ``AI systems will achieve human-level reasoning within 5 years.'' External judges determine pairwise agreement/disagreement for a subset of pairs, producing binary reports forming a 4-cycle.
+
+\textbf{Collected Reports (C₄ graph):}
+
+\begin{align*}
+y_{\text{AB}} &= 0 \quad \text{(Alice and Bob agree)} \\
+y_{\text{BC}} &= 0 \quad \text{(Bob and Charlie agree)} \\
+y_{\text{CD}} &= 0 \quad \text{(Charlie and Diana agree)} \\
+y_{\text{DA}} &= 1 \quad \text{(Diana and Alice disagree)}
+\end{align*}
+Note: Only these four edges are reported; the diagonal edges $(\text{AC}, \text{BD})$ are not measured.
+
+\textbf{Consistency Check.} The 4-cycle $(\text{Alice}, \text{Bob}, \text{Charlie}, \text{Diana}, \text{Alice})$ has XOR:
+\[
+y_{\text{AB}} \oplus y_{\text{BC}} \oplus y_{\text{CD}} \oplus y_{\text{DA}} = 0 \oplus 0 \oplus 0 \oplus 1 = 1 \neq 0
+\]
+By Theorem~\ref{thm:cycle-consistency}, the reports are \textbf{inconsistent}. No assignment of internal states $x_{\text{Alice}}, x_{\text{Bob}}, x_{\text{Charlie}}, x_{\text{Diana}} \in \{0,1\}$ can explain all four reports simultaneously.
+
+\textbf{Why Triangles Miss This.} The graph C₄ contains no triangles, so triangle-only verification (Proposition~\ref{prop:triangle-complete}) cannot apply. This demonstrates that cycle-based verification is essential when reports don't form a complete graph.
+
+\textbf{Conflict Witness.} The algorithm (Algorithm~\ref{alg:spanning-tree}) pinpoints the contradiction:
+\begin{enumerate}
+    \item Build spanning tree via BFS from Alice ($x_{\text{Alice}}=0$), following edges $\text{AB}, \text{AD}, \text{BC}$:
+    \begin{itemize}
+        \item $x_{\text{Bob}} = x_{\text{Alice}} \oplus y_{\text{AB}} = 0 \oplus 0 = 0$
+        \item $x_{\text{Diana}} = x_{\text{Alice}} \oplus y_{\text{DA}} = 0 \oplus 1 = 1$
+        \item $x_{\text{Charlie}} = x_{\text{Bob}} \oplus y_{\text{BC}} = 0 \oplus 0 = 0$
+    \end{itemize}
+    
+    \item Check the non-tree edge $(\text{Charlie}, \text{Diana})$:
+    \[
+    \text{Expected: } y_{\text{CD}} = 0 \quad \text{Computed: } x_{\text{Charlie}} \oplus x_{\text{Diana}} = 0 \oplus 1 = 1 \quad \textbf{Contradiction!}
+    \]
+    
+    \item The witness cycle formed by adding edge CD to the spanning tree path Alice→Diana→(tree)→Charlie is the original 4-cycle.
+\end{enumerate}
+
+\textbf{Interpretation.} This inconsistency reveals a logical contradiction: if Alice and Bob agree, Bob and Charlie agree, and Charlie and Diana agree, then by transitivity Alice and Diana should agree. But the report claims they disagree. The witness edge $(\text{Charlie}, \text{Diana})$ is flagged, but all four edges in the cycle are equally suspect—any single edge flip would resolve the inconsistency.
+
+\subsection{Example 2: K₄ Complete Graph}
+
+\textbf{Extended Scenario.} Now consider the complete measurement: judges evaluate \textit{all six} pairs, adding the diagonal edges:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+\textbf{Agent Pair} & \textbf{Judge} & \textbf{Report ($y_{ij}$)} \\
+\midrule
+Alice $\leftrightarrow$ Bob & Judge1 & 0 (Agree) \\
+Bob $\leftrightarrow$ Charlie & Judge2 & 0 (Agree) \\
+Charlie $\leftrightarrow$ Diana & Judge3 & 0 (Agree) \\
+Diana $\leftrightarrow$ Alice & Judge4 & 1 (Disagree) \\
+Alice $\leftrightarrow$ Charlie & Judge1 & 0 (Agree) \\
+Bob $\leftrightarrow$ Diana & Judge2 & 1 (Disagree) \\
+\bottomrule
+\end{tabular}
+\caption{Complete K₄ reports with all six pairwise judgments.}
+\label{tab:reports-k4}
+\end{table}
+
+\textbf{Triangle Analysis.} The complete graph K₄ contains four triangles. Checking each:
+\begin{itemize}
+    \item $(\text{Alice}, \text{Bob}, \text{Charlie})$: $y_{\text{AB}} \oplus y_{\text{BC}} \oplus y_{\text{CA}} = 0 \oplus 0 \oplus 0 = 0$ \checkmark
+    \item $(\text{Alice}, \text{Charlie}, \text{Diana})$: $y_{\text{AC}} \oplus y_{\text{CD}} \oplus y_{\text{DA}} = 0 \oplus 0 \oplus 1 = 1$ \textbf{Inconsistent!}
+    \item $(\text{Alice}, \text{Bob}, \text{Diana})$: $y_{\text{AB}} \oplus y_{\text{BD}} \oplus y_{\text{DA}} = 0 \oplus 1 \oplus 1 = 0$ \checkmark
+    \item $(\text{Bob}, \text{Charlie}, \text{Diana})$: $y_{\text{BC}} \oplus y_{\text{CD}} \oplus y_{\text{DB}} = 0 \oplus 0 \oplus 1 = 1$ \textbf{Inconsistent!}
+\end{itemize}
+
+Two triangles are inconsistent. By Proposition~\ref{prop:triangle-complete}, the complete graph is inconsistent.
+
+\textbf{Unique Repair Analysis.} While any single edge flip in the 4-cycle (Example 1) resolves that specific cycle, only flipping $y_{\text{CD}}$ makes \textit{all six reports} consistent. The reason: the two inconsistent triangles $(\text{Alice}, \text{Charlie}, \text{Diana})$ and $(\text{Bob}, \text{Charlie}, \text{Diana})$ share only edge $(\text{Charlie}, \text{Diana})$. This demonstrates that witness edges can provide diagnostic hints when multiple cycles share a common edge, though this does not establish that the shared edge is semantically incorrect—it identifies a minimal repair, not root cause.
+
+\subsection{Demonstration Analysis}
+
+These two examples illustrate complementary aspects of the framework:
+
+\textbf{Example 1 (C₄): Why Triangles Are Insufficient.}
+\begin{itemize}
+    \item The 4-cycle contains no triangles, so Proposition~\ref{prop:triangle-complete} cannot detect the inconsistency
+    \item Demonstrates necessity of general cycle checking for sparse graphs
+    \item Shows that any single edge in the cycle could be the error source
+\end{itemize}
+
+\textbf{Example 2 (K₄): Complete Graph Verification.}
+\begin{itemize}
+    \item Triangle checking suffices: two of four triangles are inconsistent
+    \item Multiple inconsistent cycles share edge $(\text{Charlie}, \text{Diana})$, suggesting it as a repair candidate
+    \item Illustrates how complete measurements enable triangulation of likely error sources
+\end{itemize}
+
+\textbf{Key Insights Across Both Examples:}
+\begin{enumerate}
+    \item \textbf{Cycle-based detection}: The inconsistency is invisible to pairwise checks. Each individual report $y_{ij}$ appears plausible in isolation---only the global cycle structure reveals the contradiction.
+    
+    \item \textbf{Conflict witness localization}: The algorithm pinpoints specific edges where inconsistencies manifest, though multiple edges may individually resolve them. This provides a starting point for manual review.
+    
+    \item \textbf{Measurement density matters}: C₄ (sparse) requires general cycle checking, while K₄ (complete) allows efficient triangle-only verification.
+\end{enumerate}
+
+\textbf{Key Insight.} These demonstrations show the framework's core mechanism: detecting when independent binary reports violate global cycle constraints. For deployment to real multi-agent systems, the framework would operate on reports extracted from actual LLM judgments or similarity metrics, with the same cycle-checking logic.
+
+\subsection{Comparison with Pairwise Verification}
+
+To demonstrate the advantage over pairwise methods, consider what a traditional consistency checker would observe:
+
+\begin{itemize}
+    \item Each individual report $y_{ij}$ appears plausible in isolation
+    \item Checking pairs $(y_{\text{AB}}, y_{\text{BC}})$, $(y_{\text{BC}}, y_{\text{CD}})$, etc. reveals no local contradictions
+    \item Only when considering the \textit{global cycle structure} does the inconsistency emerge
+\end{itemize}
+
+This is precisely the higher-order inconsistency that pairwise verification cannot detect. Our graph-theoretic approach provides the necessary global view.
+
+\textbf{Limitations.} These examples use designed reports with a small agent set (4 agents). Future work should:
+\begin{itemize}
+    \item Scale to larger agent populations (10--20 agents)
+    \item Use real LLM APIs (GPT-4, Claude) for judgment extraction
+    \item Evaluate on diverse propositions (factual claims, ethical dilemmas, technical specifications)
+    \item Measure inter-judge agreement and robustness to extraction noise
+\end{itemize}
+
+\textbf{Demonstration Summary}: These examples illustrate the detection mechanism on designed reports. The algorithm correctly identifies that no binary assignment can explain the given cycles, and localizes inconsistencies to specific witness edges. Future work must validate whether this detection translates to genuine error identification in real multi-agent LLM deployments.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Theoretical and Practical Contributions}
+
+Our work bridges coding theory and multi-agent LLM systems through three key contributions:
+
+\textbf{1. Formal Characterization of Report Consistency.} Theorem~\ref{thm:cycle-consistency} establishes that independent binary reports are consistent if and only if the XOR sum around every cycle equals zero. This graph-theoretic characterization provides:
+\begin{itemize}
+    \item \textit{Completeness}: All cycle-based inconsistencies are detectable by checking fundamental cycles
+    \item \textit{Efficiency}: Linear-time verification via spanning tree construction ($O(|V|+|E|)$)
+    \item \textit{Localization}: Conflict witnesses identify specific cycles violating consistency
+\end{itemize}
+
+This formalization extends classical belief revision~\cite{fagin1995reasoning,van2007dynamic} from pairwise to cycle-based constraints, addressing a gap in multi-agent verification.
+
+\textbf{2. Connection to Coding Theory.} The cycle consistency criterion is well-established in coding theory~\cite{mackay2003information} as the parity-check condition for linear codes over $\mathbb{Z}_2$. Our contribution is demonstrating its applicability to multi-agent AI:
+\begin{itemize}
+    \item \textit{Novel domain}: Verifying natural language judgments, not communication channels
+    \item \textit{Practical extraction}: Mapping LLM outputs to binary reports via semantic analysis
+    \item \textit{Actionable debugging}: Using graph structure to identify problematic pairwise comparisons
+\end{itemize}
+
+This bridges classical information theory with modern multi-agent systems, providing a principled foundation for LLM verification.
+
+\textbf{3. Demonstration on Designed Example.} Our 4-agent demonstration illustrates cycle-based inconsistency detection on a constructed scenario. This shows that:
+\begin{itemize}
+    \item Cycle inconsistencies emerge from subtle patterns that pairwise checks miss
+    \item Graph-theoretic verification localizes conflicts to specific edges
+    \item The framework provides a foundation for deployment to real multi-agent systems
+\end{itemize}
+
+\textbf{Future Validation Needs.} To establish empirical utility, future work should:
+\begin{itemize}
+    \item Collect real LLM pairwise judgments on 50-100 scenarios
+    \item Measure whether flagged cycles contain more genuine errors than random baseline
+    \item Compare human review time for flagged cycles vs. exhaustive pairwise review
+\end{itemize}
+
+\subsection{Comparison with Related Verification Paradigms}
+
+\textbf{vs. SAT/SMT Solvers~\cite{biere2009handbook,de2008z3}.} While Boolean satisfiability solvers can detect arbitrary inconsistencies by encoding beliefs as formulas, they lack:
+\begin{itemize}
+    \item \textit{Structural interpretation}: SAT returns unsatisfying assignments, not graph-based conflict witnesses
+    \item \textit{Efficiency for linear constraints}: Our $O(|V|+|E|)$ algorithm is faster than general SAT for the report consistency problem
+    \item \textit{Semantic clarity}: Cycle-based explanations are more interpretable than formula unsatisfiability
+\end{itemize}
+Our approach complements SAT: use cycle checking for report consistency verification, SAT for general constraint satisfaction.
+
+\textbf{vs. Constraint Satisfaction~\cite{rossi2006handbook}.} CSP propagation detects some inconsistencies through arc consistency and path consistency. However:
+\begin{itemize}
+    \item CSP requires explicit constraint graphs; our framework automatically derives constraints from XOR semantics
+    \item Propagation is incomplete for cyclic dependencies; cycle checking is complete by construction
+    \item Domain-specific: CSP assumes finite discrete domains; our reports handle arbitrary propositions
+\end{itemize}
+
+\textbf{vs. Consensus Protocols~\cite{herlihy2013distributed,raft2014}.} Distributed consensus (Paxos, Raft) ensures agreement on a \textit{single value}, not consistency of \textit{multiple independent reports}. Our framework verifies logical consistency across judgments, orthogonal to achieving consensus on individual values.
+
+\subsection{Limitations and Mitigation Strategies}
+\label{sec:limitations}
+
+\textbf{L0: Interpretation—Inconsistency vs. Error.} Our framework detects when reports violate cycle XOR constraints, but this has two possible interpretations:
+\begin{enumerate}
+    \item \textbf{Extraction error}: The binary classifier (LLM judge, similarity metric) made a mistake on one or more edges. This is the case when reports are \textit{intended} to represent equality or inequality of a shared binary state (e.g., "Do these agents hold the same position on a binary proposition?").
+    
+    \item \textbf{Model mismatch}: The underlying relation does not represent a binary partition. Examples: (a) Visual similarity can be non-transitive (A resembles B in color, B resembles C in shape, but A does not resemble C overall). (b) Three agents may express three distinct positions; the relation "same label" is transitive, but all pairwise reports correctly return "different," yielding XOR=1 on any triangle—no extraction error occurred; the model assumption (only two labels exist) is simply wrong.
+\end{enumerate}
+
+\textit{Why this matters}: Not all cycle inconsistencies indicate extraction errors. The correct interpretation criterion is: \textbf{Do we expect reports to represent equality/inequality of a shared binary state?} If yes, inconsistency reveals an error. If no, the XOR constraint does not apply.
+
+\textit{Mitigation}: Our framework detects when reports are inconsistent with \textit{any} binary partition, flagging cases for domain-specific review. System designers must interpret flagged cycles in context: Does the task assume agents are classified into exactly two groups? If so, the inconsistency reveals an extraction error. If not, the flagged cycle may reflect a valid scenario requiring a different model (multi-valued labels, continuous similarity).
+
+\textbf{L1: Scope—Binary Report Consistency Only.} Our framework verifies \textit{report consistency}---whether independent binary judgments admit a consistent explanatory assignment. This captures:
+\begin{itemize}
+    \item \textit{What's verified}: Agreement/disagreement judgments, similarity/dissimilarity classifications, binary compatibility assessments
+    \item \textit{What's not verified}: Semantic correctness of judgments, multi-valued ratings (e.g., ``strongly agree/neutral/disagree''), domain-specific constraints beyond XOR structure
+\end{itemize}
+
+\textit{Why this matters}: A system may pass report consistency checking yet violate the original semantic constraint. Example: Reports indicate all agents agree, but one agent actually expressed strong disagreement that was misclassified as weak agreement.
+
+\textit{Mitigation}: Use our framework as a \textit{first-stage filter} in a two-stage pipeline: (1) Verify report consistency (fast, complete for cycle constraints), (2) Apply semantic validators (confidence scoring, multi-turn clarification) on consistent reports. This hybrid approach ensures both structural soundness and semantic accuracy.
+
+\textbf{L2: Binary Classification Ambiguity.} Our framework assumes judgments can be reliably binarized. Challenges:
+\begin{itemize}
+    \item \textit{Hedging language}: LLMs often express uncertainty (``somewhat agree,'' ``leaning toward'')
+    \item \textit{Threshold sensitivity}: Binary classification requires choosing a cutoff for similarity scores
+    \item \textit{Context dependence}: Same linguistic output may indicate agreement in one domain, disagreement in another
+\end{itemize}
+
+\textit{Mitigation}: (1) Structured output formats (JSON schemas~\cite{openai2024structured}) with explicit binary fields, (2) Confidence scores enable probabilistic report models, (3) Multi-turn clarification dialogues resolve ambiguous cases before binarization.
+
+\textbf{L3: Scalability to Dense Graphs.} Algorithm complexity is $O(|V|+|E|)$, which becomes $O(n^2)$ for complete graphs. For very large agent populations ($n > 100$), complete pairwise comparison becomes expensive.
+
+\textit{Mitigation}: (1) \textit{Sparse sampling}: Randomly sample edges rather than collecting all $\binom{n}{2}$ reports, (2) \textit{Hierarchical decomposition}: Partition agents into sub-groups, verify independently, (3) \textit{Progressive verification}: Start with spanning tree edges, add non-tree edges incrementally until inconsistency detected.
+
+\textbf{L4: Static Report Snapshots.} Current implementation verifies reports at a single time point, not temporal consistency (reports evolving across reasoning rounds).
+
+\textit{Mitigation}: Extend to \textit{temporal graphs} where edges have timestamps. Verify consistency within time windows, track how inconsistencies emerge and resolve over multi-round deliberation.
+
+\textbf{L5: Binary Report Model.} Real judgments have uncertainty and confidence levels. Our 0/1 encoding cannot represent probability distributions.
+
+\textit{Mitigation}: Generalize to \textit{weighted reports} with values in $[0,1]$. Consistency becomes approximate: cycle XOR sums should be near zero within tolerance $\epsilon$. This enables probabilistic verification for noisy judgment extraction.
+
+\textbf{L6: LLM-Specific Biases.} Detection accuracy may vary across LLM providers due to differences in reasoning patterns and instruction-following capabilities.
+
+\textit{Mitigation}: Provider-specific prompt engineering (explicitly requesting binary outputs, providing few-shot examples of agreement/disagreement) reduces variance. Multi-provider validation (using different LLMs as judges) can improve robustness through majority voting.
+
+\subsection{Broader Impacts and Future Directions}
+
+\textbf{Applications Beyond LLMs.} While we focus on LLM agents, report consistency verification generalizes to:
+\begin{itemize}
+    \item \textit{Human-AI teams}: Verify consistency between human expert judgments and AI recommendations~\cite{bansal2021does}
+    \item \textit{Federated learning}: Check consistency of model outputs across distributed nodes~\cite{kairouz2021advances}
+    \item \textit{Sensor fusion}: Detect inconsistent binary classifications in multi-sensor systems~\cite{khaleghi2013multisensor}
+    \item \textit{Blockchain oracles}: Verify consistency of binary oracle reports from multiple data sources~\cite{beniiche2020comparative}
+\end{itemize}
+
+\textbf{Theoretical Extensions.} Open problems include:
+\begin{enumerate}
+    \item \textit{Beyond binary}: Extend to multi-valued domains (ternary judgments, ordinal ratings) using $\mathbb{Z}_m$ arithmetic
+    \item \textit{Approximate consistency}: Characterize trade-offs between noise tolerance and false positive rate
+    \item \textit{Dynamic report revision}: Develop minimal-change algorithms for restoring consistency when inconsistencies detected~\cite{hansson1999textbook}
+    \item \textit{Strategic reporting}: Game-theoretic analysis when agents strategically misreport to influence aggregation~\cite{tennenholtz2004program}
+    \item \textit{Probabilistic models}: Bayesian inference over consistent report spaces for uncertainty quantification
+\end{enumerate}
+
+\textbf{Integration with Multi-Agent Frameworks.} Our implementation can be integrated into existing orchestration platforms:
+\begin{itemize}
+    \item \textit{AutoGen}~\cite{wu2023autogen}: Add report consistency verification layer to conversational agent workflows
+    \item \textit{LangChain}~\cite{langchain2023}: Implement as middleware checking pairwise judgment consistency
+    \item \textit{CrewAI}~\cite{crewai2024}: Verify role-based agent outputs before aggregation
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We introduced the \textit{Independent Report Consistency Model}, a graph-theoretic framework for detecting cycle-based inconsistencies in multi-agent LLM systems. Our key contributions are:
+
+\textbf{Theoretical Foundation.} We formalized independent binary report consistency as a graph problem, proving that reports are consistent if and only if the XOR sum around every cycle equals zero (Theorem~\ref{thm:cycle-consistency}). This characterization:
+\begin{itemize}
+    \item Provides \textit{complete detection} of cycle-based inconsistencies through fundamental cycle checking
+    \item Enables \textit{efficient verification} via $O(|V|+|E|)$ spanning tree algorithm
+    \item Identifies \textit{conflict witnesses} localizing contradictions to specific cycles
+\end{itemize}
+
+For complete graphs $K_n$, we proved that checking only triangles suffices (Proposition~\ref{prop:triangle-complete}), reducing verification complexity while maintaining completeness.
+
+\textbf{Connection to Established Theory.} The cycle consistency criterion is well-known in coding theory~\cite{mackay2003information} as the parity-check condition for linear codes over $\mathbb{Z}_2$. Our contribution bridges this classical result with modern multi-agent AI:
+\begin{itemize}
+    \item \textit{Novel application domain}: Verifying natural language judgments from LLM agents, not error-correcting codes
+    \item \textit{Practical extraction}: Mapping semantic similarity and agreement judgments to binary reports
+    \item \textit{Actionable debugging}: Using graph structure to identify specific problematic pairwise judgments
+\end{itemize}
+
+\textbf{Demonstration.} Our 4-agent demonstration (Section~\ref{sec:experiments}) illustrates the framework on a designed example:
+\begin{itemize}
+    \item \textit{Cycle detection}: Identified a 4-cycle inconsistency in constructed pairwise reports
+    \item \textit{Witness localization}: Algorithm pinpointed a specific edge where the inconsistency manifests
+    \item \textit{Design insight}: Showed how subtle judgment patterns create contradictions that pairwise checks miss
+\end{itemize}
+
+\textbf{Validation Gap.} The current demonstration uses designed reports to illustrate the mechanism. To establish empirical utility for real multi-agent systems, future work must:
+\begin{itemize}
+    \item Collect actual LLM pairwise judgments on 50--100 diverse scenarios
+    \item Conduct independent human review comparing flagged cycles vs. random baseline
+    \item Measure precision/recall: Do detected inconsistencies correspond to genuine errors?
+    \item Quantify impact: Does cycle-based verification reduce manual review effort?
+\end{itemize}
+
+Complementary mathematical validation (exhaustive K₄ enumeration and counterexample testing) confirmed algorithmic correctness and scope boundaries.
+
+\textbf{Scope and Applicability.} Our framework verifies \textit{report consistency}---whether independent binary judgments satisfy global cycle constraints. \textbf{Important}: A flagged cycle certifies that the reports admit no common binary assignment. It does not establish that any particular judgment is semantically wrong. The XOR constraint applies when the relation is intended to represent equality or inequality of a shared binary state (e.g., "Do both agents support this proposition?"). Merely binary output from a similarity judge does not guarantee transitivity---visual similarity, for example, can be genuinely non-transitive. As detailed in Section~\ref{sec:limitations}, we recommend a two-stage pipeline combining report consistency checking with domain-specific semantic validators.
+
+\textbf{Implications for Multi-Agent AI.} As LLM-based multi-agent systems proliferate in high-stakes applications---collaborative reasoning~\cite{du2023improving}, consensus formation~\cite{liang2023encouraging}, distributed decision-making~\cite{chen2024agentverse}---ensuring judgment consistency becomes critical. Our framework provides:
+\begin{enumerate}
+    \item \textit{Quality control}: Flags reports inconsistent with the binary partition assumption for domain-specific review
+    \item \textit{Debuggability}: Conflict witnesses identify specific cycles and edges requiring re-evaluation
+    \item \textit{Efficiency}: Linear-time verification enables real-time consistency checking
+\end{enumerate}
+
+\textbf{Future Directions.} Promising extensions include:
+\begin{itemize}
+    \item \textit{Scale validation}: Experiments with 10--20 agents on diverse propositions (factual claims, ethical dilemmas, technical specifications)
+    \item \textit{Real LLM APIs}: Using GPT-4, Claude for judgment extraction with inter-judge agreement analysis
+    \item \textit{Beyond binary}: Extending to multi-valued ratings using $\mathbb{Z}_m$ arithmetic (ternary judgments, ordinal scales)
+    \item \textit{Probabilistic models}: Weighted reports with values in $[0,1]$ for approximate consistency checking
+    \item \textit{Temporal dynamics}: Tracking how report consistency evolves across multi-round deliberation
+    \item \textit{Minimal revision}: Algorithms for restoring consistency with minimal report changes~\cite{hansson1999textbook}
+\end{itemize}
+
+We envision report consistency verification becoming a standard component of multi-agent LLM pipelines, particularly for consensus formation, belief aggregation, and collaborative reasoning. By connecting coding theory with practical AI systems, this work demonstrates that classical graph-theoretic verification provides actionable quality control for modern multi-agent coordination.
+
+\textbf{Reproducibility.} All code, proofs, tests, and experimental data are publicly available, supporting independent validation and extension of our results.
+
+\section*{Code and Data Availability}
+
+The complete implementation, including all benchmarks and experimental scripts, is publicly available at:
+
+\begin{center}
+\url{https://github.com/pourmoslemy/simplicial-llm-verification}
+\end{center}
+
+Installation instructions and usage examples are provided in the repository README. All experiments can be reproduced using the provided scripts.
+
+\section*{Acknowledgments}
+
+We thank the anonymous reviewers for their helpful feedback. This work was supported by [funding sources to be added upon deanonymization].
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

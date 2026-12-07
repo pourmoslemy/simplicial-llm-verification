@@ -1,0 +1,123 @@
+{
+  "timestamp": "20261205_093328",
+  "runner_config": {
+    "use_optimized": true
+  },
+  "benchmarks": {
+    "scalability": [
+      {
+        "n_agents": 2,
+        "n_beliefs": 10,
+        "runtime_ms": 0.5095005035400391,
+        "memory_simplices": 0,
+        "max_simplex_size": 0
+      },
+      {
+        "n_agents": 5,
+        "n_beliefs": 25,
+        "runtime_ms": 0.6930828094482422,
+        "memory_simplices": 0,
+        "max_simplex_size": 0
+      },
+      {
+        "n_agents": 10,
+        "n_beliefs": 50,
+        "runtime_ms": 2.4306774139404297,
+        "memory_simplices": 0,
+        "max_simplex_size": 0
+      },
+      {
+        "n_agents": 15,
+        "n_beliefs": 75,
+        "runtime_ms": 24.91283416748047,
+        "memory_simplices": 0,
+        "max_simplex_size": 0
+      },
+      {
+        "n_agents": 20,
+        "n_beliefs": 100,
+        "runtime_ms": 8.045673370361328,
+        "memory_simplices": 0,
+        "max_simplex_size": 0
+      }
+    ],
+    "detection_rate": [
+      {
+        "inconsistency_rate": 0.0,
+        "detected": 0,
+        "true": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "runtime_ms": 28.374433517456055
+      },
+      {
+        "inconsistency_rate": 0.1,
+        "detected": 6,
+        "true": 2,
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1_score": 0.5,
+        "runtime_ms": 30.22170066833496
+      },
+      {
+        "inconsistency_rate": 0.2,
+        "detected": 16,
+        "true": 4,
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1_score": 0.4,
+        "runtime_ms": 26.823997497558594
+      },
+      {
+        "inconsistency_rate": 0.3,
+        "detected": 26,
+        "true": 6,
+        "precision": 0.23076923076923078,
+        "recall": 1.0,
+        "f1_score": 0.375,
+        "runtime_ms": 25.545120239257812
+      },
+      {
+        "inconsistency_rate": 0.5,
+        "detected": 39,
+        "true": 10,
+        "precision": 0.2564102564102564,
+        "recall": 1.0,
+        "f1_score": 0.4081632653061224,
+        "runtime_ms": 23.41437339782715
+      },
+      {
+        "inconsistency_rate": 0.7,
+        "detected": 67,
+        "true": 14,
+        "precision": 0.208955223880597,
+        "recall": 1.0,
+        "f1_score": 0.345679012345679,
+        "runtime_ms": 19.837379455566406
+      },
+      {
+        "inconsistency_rate": 1.0,
+        "detected": 89,
+        "true": 20,
+        "precision": 0.2247191011235955,
+        "recall": 1.0,
+        "f1_score": 0.36697247706422015,
+        "runtime_ms": 12.603282928466797
+      }
+    ],
+    "comparison": {
+      "pairwise": {
+        "detected": 0,
+        "runtime_ms": 0.02002716064453125,
+        "checks": 10
+      },
+      "simplicial": {
+        "detected": 1,
+        "runtime_ms": 0.1621246337890625,
+        "checks": 5
+      },
+      "true_inconsistencies": 1
+    }
+  }
+}

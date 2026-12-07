@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,fit,backgrounds}
+\pagestyle{empty}
+
+\begin{document}
+\begin{tikzpicture}[
+    box/.style={rectangle, draw, fill=blue!10, text width=6em, text centered, minimum height=2.5em, rounded corners},
+    layer/.style={rectangle, draw, dashed, fill=gray!5, inner sep=0.5cm},
+    arrow/.style={->, >=stealth, thick}
+]
+
+% Core Layer
+\node[box] (belief) at (0,0) {Belief};
+\node[box, right=1cm of belief] (complex) {Simplicial Complex};
+\node[box, right=1cm of complex] (boundary) {Boundary Check};
+
+\begin{scope}[on background layer]
+    \node[layer, fit=(belief)(complex)(boundary), label=above:\textbf{Core Layer}] (core) {};
+\end{scope}
+
+% Agent Layer
+\node[box, below=2cm of belief] (base) {BaseAgent};
+\node[box, below=0.5cm of base] (openai) {OpenAIAgent};
+\node[box, right=0.5cm of openai] (anthropic) {AnthropicAgent};
+
+\begin{scope}[on background layer]
+    \node[layer, fit=(base)(openai)(anthropic), label=above:\textbf{Agent Layer}] (agent) {};
+\end{scope}
+
+% Orchestration Layer
+\node[box, below=2cm of openai] (experiment) {RealLLM Experiment};
+\node[box, left=1cm of experiment] (task) {Task};
+\node[box, right=1cm of experiment] (results) {Results};
+
+\begin{scope}[on background layer]
+    \node[layer, fit=(task)(experiment)(results), label=above:\textbf{Orchestration Layer}] (orch) {};
+\end{scope}
+
+% Arrows
+\draw[arrow] (belief) -- (complex);
+\draw[arrow] (complex) -- (boundary);
+\draw[arrow] (base) -- (openai);
+\draw[arrow] (base) -- (anthropic);
+\draw[arrow] (complex) -- (base);
+\draw[arrow] (openai) -- (experiment);
+\draw[arrow] (anthropic) -- (experiment);
+\draw[arrow] (task) -- (experiment);
+\draw[arrow] (experiment) -- (results);
+
+\end{tikzpicture}
+\end{document}

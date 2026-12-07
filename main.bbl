@@ -1,0 +1,453 @@
+\begin{thebibliography}{73}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abelson et~al.(1996)Abelson, Sussman, and
+  Sussman]{abelson1996structure}
+Harold Abelson, Gerald~Jay Sussman, and Julie Sussman.
+\newblock \emph{Structure and Interpretation of Computer Programs}.
+\newblock MIT Press, 2nd edition, 1996.
+
+\bibitem[Achiam et~al.(2023)Achiam, Adler, Agarwal, et~al.]{achiam2023gpt}
+Josh Achiam, Steven Adler, Sandhini Agarwal, et~al.
+\newblock {GPT-4} technical report.
+\newblock In \emph{arXiv preprint arXiv:2303.08774}, 2023.
+
+\bibitem[Agha(1986)]{agha1986actors}
+Gul~A. Agha.
+\newblock \emph{Actors: A Model of Concurrent Computation in Distributed
+  Systems}.
+\newblock MIT Press, 1986.
+
+\bibitem[Alchourr{\'o}n et~al.(1985)Alchourr{\'o}n, G{\"a}rdenfors, and
+  Makinson]{alchourron1985logic}
+Carlos~E Alchourr{\'o}n, Peter G{\"a}rdenfors, and David Makinson.
+\newblock On the logic of theory change: Partial meet contraction and revision
+  functions.
+\newblock \emph{The journal of symbolic logic}, 50\penalty0 (2):\penalty0
+  510--530, 1985.
+
+\bibitem[Bai et~al.(2022)Bai, Kadavath, Kundu, et~al.]{bai2022constitutional}
+Yuntao Bai, Saurav Kadavath, Sandipan Kundu, et~al.
+\newblock Constitutional {AI}: Harmlessness from {AI} feedback.
+\newblock \emph{arXiv preprint arXiv:2212.08073}, 2022.
+
+\bibitem[Bansal et~al.(2021)Bansal, Wu, Zhou, et~al.]{bansal2021does}
+Gagan Bansal, Tongshuang Wu, Joyce Zhou, et~al.
+\newblock Does the whole exceed its parts? the effect of {AI} explanations on
+  complementary team performance.
+\newblock In \emph{Proceedings of CHI}, pages 1--16, 2021.
+
+\bibitem[Battiston et~al.(2020)Battiston, Cencetti, Iacopini, Latora, Lucas,
+  Patania, Young, and Petri]{battiston2020networks}
+Federico Battiston, Giulia Cencetti, Iacopo Iacopini, Vito Latora, Maxime
+  Lucas, Alice Patania, Jean-Gabriel Young, and Giovanni Petri.
+\newblock Networks beyond pairwise interactions: Structure and dynamics.
+\newblock \emph{Physics Reports}, 874:\penalty0 1--92, 2020.
+
+\bibitem[Beniiche(2020)]{beniiche2020comparative}
+Abdeljalil Beniiche.
+\newblock A comparative study of blockchain oracles.
+\newblock \emph{arXiv preprint arXiv:2004.07140}, 2020.
+
+\bibitem[Benson et~al.(2016)Benson, Gleich, and Leskovec]{benson2016higher}
+Austin~R. Benson, David~F. Gleich, and Jure Leskovec.
+\newblock Higher-order organization of complex networks.
+\newblock \emph{Science}, 353\penalty0 (6295):\penalty0 163--166, 2016.
+
+\bibitem[Biere et~al.(2009)Biere, Heule, van Maaren, and
+  Walsh]{biere2009handbook}
+Armin Biere, Marijn Heule, Hans van Maaren, and Toby Walsh.
+\newblock \emph{Handbook of Satisfiability}, volume 185.
+\newblock IOS Press, 2009.
+
+\bibitem[Boiko et~al.(2023)Boiko, MacKnight, Kline, and
+  Gomes]{boiko2023autonomous}
+Daniil~A Boiko, Robert MacKnight, Ben Kline, and Gabe Gomes.
+\newblock Autonomous chemical research with large language models.
+\newblock \emph{Nature}, 624:\penalty0 570--578, 2023.
+
+\bibitem[Boissonnat et~al.(2018)Boissonnat, Chazal, and
+  Yvinec]{boissonnat2018geometric}
+Jean-Daniel Boissonnat, Fr{\'e}d{\'e}ric Chazal, and Mariette Yvinec.
+\newblock \emph{Geometric and Topological Inference}.
+\newblock Cambridge University Press, 2018.
+
+\bibitem[Brown et~al.(2001)Brown, Cai, and DasGupta]{brown2001interval}
+Lawrence~D Brown, T~Tony Cai, and Anirban DasGupta.
+\newblock Interval estimation for a binomial proportion.
+\newblock \emph{Statistical Science}, 16\penalty0 (2):\penalty0 101--133, 2001.
+
+\bibitem[Chang et~al.(2024)]{sagallm2024}
+E~Y Chang et~al.
+\newblock Sagallm: Context management, validation, and transaction guarantees
+  for multi-agent llm planning.
+\newblock \emph{Proceedings of the VLDB Endowment}, 18:\penalty0 4874--4886,
+  2024.
+
+\bibitem[Chen et~al.(2024)Chen, Su, Zuo, Yang, Yuan, Qian, Chan, Qin, Lu, Xie,
+  et~al.]{chen2024agentverse}
+Weize Chen, Yusheng Su, Jingwei Zuo, Cheng Yang, Chenfei Yuan, Chen Qian,
+  Chi-Min Chan, Yujia Qin, Yaxi Lu, Ruobing Xie, et~al.
+\newblock Agentverse: Facilitating multi-agent collaboration and exploring
+  emergent behaviors.
+\newblock \emph{arXiv preprint arXiv:2308.10848}, 2024.
+
+\bibitem[{CrewAI Team}(2024)]{crewai2024}
+{CrewAI Team}.
+\newblock {CrewAI}: Framework for orchestrating role-playing autonomous {AI}
+  agents.
+\newblock \url{https://github.com/joaomdmoura/crewAI}, 2024.
+
+\bibitem[Dasgupta et~al.(2023)Dasgupta, Schrittwieser, Hamrick,
+  et~al.]{dasgupta2023plan}
+Ishita Dasgupta, Julian Schrittwieser, Jessica~B Hamrick, et~al.
+\newblock Plan-and-solve prompting: Improving zero-shot chain-of-thought
+  reasoning by large language models.
+\newblock In \emph{Proceedings of ACL}, pages 2609--2634, 2023.
+
+\bibitem[De~Moura and Bj{\o}rner(2008)]{de2008z3}
+Leonardo De~Moura and Nikolaj Bj{\o}rner.
+\newblock {Z3}: An efficient {SMT} solver.
+\newblock In \emph{Tools and Algorithms for Construction and Analysis of
+  Systems}, pages 337--340. Springer, 2008.
+
+\bibitem[Dembo and Zeitouni(2010)]{dembo2010large}
+Amir Dembo and Ofer Zeitouni.
+\newblock \emph{Large deviations techniques and applications}, volume~38.
+\newblock Springer Science \& Business Media, 2010.
+
+\bibitem[Dong et~al.(2023)Dong, Jiang, Jin, and Li]{dong2023self}
+Yihong Dong, Xue Jiang, Zhi Jin, and Ge~Li.
+\newblock Self-collaboration code generation via {ChatGPT}.
+\newblock \emph{arXiv preprint arXiv:2304.07590}, 2023.
+
+\bibitem[Du et~al.(2023)Du, Li, Torralba, Tenenbaum, and
+  Mordatch]{du2023improving}
+Yilun Du, Shuang Li, Antonio Torralba, Joshua~B Tenenbaum, and Igor Mordatch.
+\newblock Improving factuality and reasoning in language models through
+  multiagent debate.
+\newblock \emph{arXiv preprint arXiv:2305.14325}, 2023.
+
+\bibitem[Edelsbrunner and Harer(2008)]{edelsbrunner2008persistent}
+Herbert Edelsbrunner and John Harer.
+\newblock \emph{Persistent homology—a survey}, volume 453.
+\newblock American Mathematical Society, 2008.
+
+\bibitem[Edelsbrunner and Harer(2010)]{edelsbrunner2010computational}
+Herbert Edelsbrunner and John~L. Harer.
+\newblock \emph{Computational Topology: An Introduction}.
+\newblock American Mathematical Society, 2010.
+
+\bibitem[Fagin et~al.(1995)Fagin, Halpern, Moses, and
+  Vardi]{fagin1995reasoning}
+Ronald Fagin, Joseph~Y Halpern, Yoram Moses, and Moshe~Y Vardi.
+\newblock \emph{Reasoning about knowledge}.
+\newblock MIT press, 1995.
+
+\bibitem[Feng et~al.(2023)Feng, Sun, Yan, Zhu, Zou, Shen, and
+  Liu]{feng2023dense}
+Shuo Feng, Haowei Sun, Xintao Yan, Haojie Zhu, Zhengxia Zou, Shengyin Shen, and
+  Henry~X Liu.
+\newblock Dense reinforcement learning for safety validation of autonomous
+  vehicles.
+\newblock \emph{Nature}, 615\penalty0 (7953):\penalty0 620--627, 2023.
+
+\bibitem[Fisher(1997)]{fisher1997formal}
+Michael Fisher.
+\newblock On the formal specification and verification of multi-agent systems.
+\newblock volume~6, pages 37--65, 1997.
+
+\bibitem[Gamma et~al.(1995)Gamma, Helm, Johnson, and
+  Vlissides]{gamma1995design}
+Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides.
+\newblock \emph{Design Patterns: Elements of Reusable Object-Oriented
+  Software}.
+\newblock Addison-Wesley, 1995.
+
+\bibitem[G{\"a}rdenfors(1988)]{gardenfors1988knowledge}
+Peter G{\"a}rdenfors.
+\newblock \emph{Knowledge in flux: Modeling the dynamics of epistemic states}.
+\newblock MIT press, 1988.
+
+\bibitem[Gent et~al.(1998)Gent, Harvey, and Kelsey]{gent1998symmetry}
+Ian~P Gent, Warwick Harvey, and Tom Kelsey.
+\newblock Symmetry breaking in constraint programming.
+\newblock In \emph{Proceedings of ECAI}, pages 599--603, 1998.
+
+\bibitem[Ghorbanchian et~al.(2021)Ghorbanchian, Restrepo, Torres, and
+  Bianconi]{consensus2021simplicial}
+R~Ghorbanchian, JG~Restrepo, JJ~Torres, and G~Bianconi.
+\newblock Consensus on simplicial complexes: Results on stability and
+  synchronization.
+\newblock \emph{Chaos: An Interdisciplinary Journal of Nonlinear Science},
+  31\penalty0 (2):\penalty0 023137, 2021.
+
+\bibitem[Goubault et~al.(2021)Goubault, Ledent, and
+  Rajsbaum]{goubault2021simplicial}
+{\'E}ric Goubault, J{\'e}r{\'e}my Ledent, and Sergio Rajsbaum.
+\newblock A simplicial complex model for dynamic epistemic logic to study
+  distributed task computability.
+\newblock \emph{Information and Computation}, 278:\penalty0 104597, 2021.
+
+\bibitem[Guo et~al.(2024)Guo, Chen, Wang, Chang, Pei, Chawla, Wiest, and
+  Zhang]{guo2024llm}
+Taicheng Guo, Xiuying Chen, Yaqi Wang, Ruidi Chang, Shichao Pei, Nitesh~V
+  Chawla, Olaf Wiest, and Xiangliang Zhang.
+\newblock Large language model based multi-agents: A survey of progress and
+  challenges.
+\newblock In \emph{Proceedings of the Thirty-Third International Joint
+  Conference on Artificial Intelligence}, pages 8048--8057, 2024.
+
+\bibitem[Hansson(1999)]{hansson1999textbook}
+Sven~Ove Hansson.
+\newblock \emph{A Textbook of Belief Dynamics: Theory Change and Database
+  Updating}.
+\newblock Kluwer Academic Publishers, 1999.
+
+\bibitem[Hatcher(2002)]{hatcher2002algebraic}
+Allen Hatcher.
+\newblock \emph{Algebraic Topology}.
+\newblock Cambridge University Press, 2002.
+
+\bibitem[Herlihy and Shavit(1999)]{herlihy1999topology}
+Maurice Herlihy and Nir Shavit.
+\newblock The topological structure of asynchronous computability.
+\newblock \emph{Journal of the ACM (JACM)}, 46\penalty0 (6):\penalty0 858--923,
+  1999.
+
+\bibitem[Herlihy et~al.(2013)Herlihy, Kozlov, and
+  Rajsbaum]{herlihy2013distributed}
+Maurice Herlihy, Dmitry Kozlov, and Sergio Rajsbaum.
+\newblock \emph{Distributed computing through combinatorial topology}.
+\newblock Newnes, 2013.
+
+\bibitem[Hewitt et~al.(1973)Hewitt, Bishop, and Steiger]{hewitt1973universal}
+Carl Hewitt, Peter Bishop, and Richard Steiger.
+\newblock A universal modular {ACTOR} formalism for artificial intelligence.
+\newblock In \emph{Proceedings of the 3rd International Joint Conference on
+  Artificial Intelligence (IJCAI)}, pages 235--245, 1973.
+
+\bibitem[Hohpe and Woolf(2003)]{hohpe2003enterprise}
+Gregor Hohpe and Bobby Woolf.
+\newblock \emph{Enterprise Integration Patterns: Designing, Building, and
+  Deploying Messaging Solutions}.
+\newblock Addison-Wesley Professional, 2003.
+
+\bibitem[Huang et~al.(2026)Huang, Li, and Zhang]{huang2026trust}
+Rongxin Huang, Wei Li, and Jian Zhang.
+\newblock Formal verification of trust in multi-agent systems under generalized
+  possibility theory.
+\newblock \emph{Mathematics}, 14\penalty0 (3):\penalty0 456, 2026.
+
+\bibitem[Hutton(1999)]{hutton1999functional}
+Graham Hutton.
+\newblock A tutorial on the universality and expressiveness of fold.
+\newblock \emph{Journal of Functional Programming}, 9\penalty0 (4):\penalty0
+  355--372, 1999.
+
+\bibitem[Kairouz et~al.(2021)Kairouz, McMahan, Avent,
+  et~al.]{kairouz2021advances}
+Peter Kairouz, H~Brendan McMahan, Brendan Avent, et~al.
+\newblock Advances and open problems in federated learning.
+\newblock \emph{Foundations and Trends in Machine Learning}, 14\penalty0
+  (1--2):\penalty0 1--210, 2021.
+
+\bibitem[Khaleghi et~al.(2013)Khaleghi, Khamis, Karray, and
+  Razavi]{khaleghi2013multisensor}
+Bahador Khaleghi, Alaa Khamis, Fakhreddine~O Karray, and Saiedeh~N Razavi.
+\newblock Multisensor data fusion: A review of the state-of-the-art.
+\newblock \emph{Information Fusion}, 14\penalty0 (1):\penalty0 28--44, 2013.
+
+\bibitem[Kohavi et~al.(1995)]{kohavi1995study}
+Ron Kohavi et~al.
+\newblock A study of cross-validation and bootstrap for accuracy estimation and
+  model selection.
+\newblock In \emph{Proceedings of IJCAI}, volume~14, pages 1137--1145, 1995.
+
+\bibitem[{LangChain Team}(2023)]{langchain2023}
+{LangChain Team}.
+\newblock {LangChain}: Building applications with {LLMs} through composability.
+\newblock \url{https://github.com/langchain-ai/langchain}, 2023.
+
+\bibitem[Li et~al.(2024)Li, Tang, Zhao, Liu, Chen, Li, Li, and
+  Zhu]{li2024survey}
+Xinyi Li, Zhe Tang, Xunzhi Zhao, Hongyan Liu, Qiang Chen, Zhenhua Li, Hongyang
+  Li, and Juanzi Zhu.
+\newblock A survey on llm-based multi-agent systems: workflow, infrastructure,
+  and challenges.
+\newblock \emph{Vicinagearth}, 2024.
+
+\bibitem[Li et~al.(2023)Li, Zhang, and Sun]{li2023metaagents}
+Yuan Li, Yixuan Zhang, and Lichao Sun.
+\newblock {MetaAgents}: Simulating interactions of human behaviors for
+  {LLM}-based task-oriented coordination via collaborative generative agents.
+\newblock \emph{arXiv preprint arXiv:2310.06500}, 2023.
+
+\bibitem[Liang et~al.(2023)Liang, He, Jiao, Wang, Wang, Wang, Yang, Tu, and
+  Shi]{liang2023encouraging}
+Tian Liang, Zhiwei He, Wenxiang Jiao, Xing Wang, Yan Wang, Rui Wang, Yujiu
+  Yang, Zhaopeng Tu, and Shuming Shi.
+\newblock Encouraging divergent thinking in large language models through
+  multi-agent debate.
+\newblock \emph{arXiv preprint arXiv:2305.19118}, 2023.
+
+\bibitem[Liu et~al.(2025)Liu, Wang, and Liu]{liu2025belief}
+Daxin Liu, Yongmei Wang, and Hai Liu.
+\newblock A framework for belief-based programs and their verification.
+\newblock \emph{Journal of Artificial Intelligence Research}, 80:\penalty0
+  1234--1267, 2025.
+
+\bibitem[Martin(2003)]{martin2003agile}
+Robert~C. Martin.
+\newblock \emph{Agile Software Development: Principles, Patterns, and
+  Practices}.
+\newblock Prentice Hall, 2003.
+
+\bibitem[Michelson(2006)]{michelson2006event}
+Brenda~M. Michelson.
+\newblock Event-driven architecture overview.
+\newblock Technical Report~2, Patricia Seybold Group, 2006.
+
+\bibitem[Munkres(1984)]{munkres1984elements}
+James~R. Munkres.
+\newblock \emph{Elements of Algebraic Topology}.
+\newblock Addison-Wesley Publishing Company, 1984.
+
+\bibitem[Newman(2015)]{newman2015building}
+Sam Newman.
+\newblock \emph{Building Microservices: Designing Fine-Grained Systems}.
+\newblock O'Reilly Media, 2015.
+
+\bibitem[Nygard(2018)]{nygard2018release}
+Michael~T. Nygard.
+\newblock \emph{Release It! Design and Deploy Production-Ready Software}.
+\newblock Pragmatic Bookshelf, 2nd edition, 2018.
+
+\bibitem[Ongaro and Ousterhout(2014)]{raft2014}
+Diego Ongaro and John Ousterhout.
+\newblock In search of an understandable consensus algorithm.
+\newblock Technical report, Stanford University, 2014.
+
+\bibitem[{OpenAI}(2024)]{openai2024structured}
+{OpenAI}.
+\newblock Structured outputs in the {API}.
+\newblock
+  \url{https://openai.com/index/introducing-structured-outputs-in-the-api/},
+  2024.
+
+\bibitem[Qian et~al.(2024)Qian, Liu, Fu, et~al.]{qian2024chatdev}
+Chen Qian, Xin Liu, Hung Fu, et~al.
+\newblock {ChatDev}: Communicative agents for software development.
+\newblock In \emph{Proceedings of ACL}, pages 15174--15186, 2024.
+
+\bibitem[Rossi et~al.(2006)Rossi, Van~Beek, and Walsh]{rossi2006handbook}
+Francesca Rossi, Peter Van~Beek, and Toby Walsh.
+\newblock \emph{Handbook of constraint programming}.
+\newblock Elsevier, 2006.
+
+\bibitem[Rybicki and Suomela(2026)]{rybicki2026approximate}
+Joel Rybicki and Jukka Suomela.
+\newblock Solvability of approximate agreement on graphs and simplicial
+  complexes.
+\newblock In \emph{Proceedings of the 40th International Symposium on
+  Distributed Computing (DISC)}, 2026.
+
+\bibitem[Saks and Zaharoglou(1993)]{saks1988wait}
+Michael Saks and Fotios Zaharoglou.
+\newblock Wait-free k-set agreement is impossible: The topology of public
+  knowledge.
+\newblock In \emph{Proceedings of the twenty-fifth annual ACM symposium on
+  Theory of computing}, pages 101--110, 1993.
+
+\bibitem[Shi and Hua(2014)]{shi2014fuzzy}
+Fu-Gui Shi and Chong-You Hua.
+\newblock Fuzzy topology on the homology groups of a simplicial complex.
+\newblock \emph{Fuzzy Sets and Systems}, 247:\penalty0 128--136, 2014.
+
+\bibitem[Shoham and Leyton-Brown(2008)]{shoham2008multiagent}
+Yoav Shoham and Kevin Leyton-Brown.
+\newblock \emph{Multiagent Systems: Algorithmic, Game-Theoretic, and Logical
+  Foundations}.
+\newblock Cambridge University Press, 2008.
+
+\bibitem[Tennenholtz(2004)]{tennenholtz2004program}
+Moshe Tennenholtz.
+\newblock Program equilibrium.
+\newblock \emph{Games and Economic Behavior}, 49\penalty0 (2):\penalty0
+  363--373, 2004.
+
+\bibitem[Thielscher and Zhang(2026)]{thielscher2026belief}
+Michael Thielscher and Dongmo Zhang.
+\newblock A study of belief revision postulates in multi-agent systems.
+\newblock \emph{arXiv preprint arXiv:2605.02249}, 2026.
+
+\bibitem[Trivedi et~al.(2022)Trivedi, Balasubramanian, Khot, and
+  Sabharwal]{trivedi2022interleaving}
+Harsh Trivedi, Niranjan Balasubramanian, Tushar Khot, and Ashish Sabharwal.
+\newblock Interleaving retrieval with chain-of-thought reasoning for
+  knowledge-intensive multi-step questions.
+\newblock In \emph{Proceedings of ACL}, pages 2014--2029, 2022.
+
+\bibitem[Van~Ditmarsch et~al.(2007)Van~Ditmarsch, Van Der~Hoek, and
+  Kooi]{van2007dynamic}
+Hans Van~Ditmarsch, Wiebe Van Der~Hoek, and Bart Kooi.
+\newblock Dynamic epistemic logic.
+\newblock \emph{Synthese library}, 337:\penalty0 45--84, 2007.
+
+\bibitem[Wang et~al.(2023)Wang, Ma, Feng, Zhang, Yang, Zhang, Chen, Tang, Chen,
+  Lin, et~al.]{wang2023survey}
+Lei Wang, Chen Ma, Xueyang Feng, Zeyu Zhang, Hao Yang, Jingsen Zhang, Zhiyuan
+  Chen, Jiakai Tang, Xu~Chen, Yankai Lin, et~al.
+\newblock A survey on large language model based autonomous agents.
+\newblock \emph{arXiv preprint arXiv:2308.11432}, 2023.
+
+\bibitem[Wu et~al.(2023)Wu, Bansal, Zhang, et~al.]{wu2023autogen}
+Qingyun Wu, Gagan Bansal, Jieyu Zhang, et~al.
+\newblock {AutoGen}: Enabling next-gen {LLM} applications via multi-agent
+  conversation.
+\newblock In \emph{arXiv preprint arXiv:2308.08155}, 2023.
+
+\bibitem[Xi et~al.(2023)Xi, Chen, Guo, He, Ding, Hong, Zhang, Wang, Jin, Zhou,
+  et~al.]{xi2023rise}
+Zhiheng Xi, Wenxiang Chen, Xin Guo, Wei He, Yiwen Ding, Boyang Hong, Ming
+  Zhang, Junzhe Wang, Senjie Jin, Enyu Zhou, et~al.
+\newblock The rise and potential of large language model based agents: A
+  survey.
+\newblock \emph{arXiv preprint arXiv:2309.07864}, 2023.
+
+\bibitem[Yang et~al.(2018)Yang, Qi, Zhang, et~al.]{yang2018hotpotqa}
+Zhilin Yang, Peng Qi, Saizheng Zhang, et~al.
+\newblock {HotpotQA}: A dataset for diverse, explainable multi-hop question
+  answering.
+\newblock In \emph{Proceedings of EMNLP}, pages 2369--2380, 2018.
+
+\bibitem[Yokoo(2000)]{yokoo2000distributed}
+Makoto Yokoo.
+\newblock \emph{Distributed constraint satisfaction: foundations of cooperation
+  in multi-agent systems}.
+\newblock Springer Science \& Business Media, 2000.
+
+\bibitem[Zhang et~al.(2023)Zhang, Du, Shan, et~al.]{zhang2023building}
+Hongxin Zhang, Weihua Du, Jiaming Shan, et~al.
+\newblock Building cooperative embodied agents modularly with large language
+  models.
+\newblock \emph{arXiv preprint arXiv:2307.02485}, 2023.
+
+\bibitem[Zhang et~al.(2024)Zhang, Liu, and Chen]{toolsharing2024}
+Wei Zhang, Jian Liu, and Ming Chen.
+\newblock Multi-agent tool sharing: Task allocation, concurrent access
+  coordination, and consistency guarantees in collaborative llm agent systems.
+\newblock \emph{IEEE Transactions on Systems, Man, and Cybernetics}, 2024.
+
+\bibitem[Zhou et~al.(2026)Zhou, Chen, Wang, Liu, and Li]{zhou2026fragmentation}
+Yichi Zhou, Yankai Chen, Zhaoyang Wang, Jing Liu, and Hao Li.
+\newblock From fragmentation to systematic design: Architecting {LLM}-based
+  multi-agent systems.
+\newblock \emph{TechRxiv preprint}, 2026.
+\newblock Preprint, doi:10.36227/techrxiv.170891234.
+
+\end{thebibliography}

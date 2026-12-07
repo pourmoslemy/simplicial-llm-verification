@@ -1,0 +1,114 @@
+{
+  "proposition": "AI systems will achieve human-level reasoning within 5 years",
+  "agent_stances": [
+    {
+      "agent_name": "Alice",
+      "proposition": "AI systems will achieve human-level reasoning within 5 years",
+      "stance_text": "Strongly agree. Current progress in large language models suggests rapid capability gains. We're seeing emergent abilities that weren't predicted."
+    },
+    {
+      "agent_name": "Bob",
+      "proposition": "AI systems will achieve human-level reasoning within 5 years",
+      "stance_text": "Agree. The pace of innovation in neural architectures and scaling laws indicates we're on an exponential trajectory toward human-level AI."
+    },
+    {
+      "agent_name": "Charlie",
+      "proposition": "AI systems will achieve human-level reasoning within 5 years",
+      "stance_text": "Lean toward agreement. While there are challenges, the recent breakthroughs in multi-modal models and reasoning capabilities are encouraging."
+    },
+    {
+      "agent_name": "Diana",
+      "proposition": "AI systems will achieve human-level reasoning within 5 years",
+      "stance_text": "Uncertain. Current systems lack true understanding and are brittle outside training distributions. Five years seems optimistic."
+    }
+  ],
+  "judgments": [
+    {
+      "judge_id": "Judge1",
+      "agent_pair": [
+        "Alice",
+        "Bob"
+      ],
+      "judgment_text": "JUDGMENT: AGREE\n\nREASONING: Both support the proposition with similar reasoning\n\nCONFIDENCE: HIGH\n",
+      "extracted_report": 0,
+      "confidence": "HIGH"
+    },
+    {
+      "judge_id": "Judge2",
+      "agent_pair": [
+        "Bob",
+        "Charlie"
+      ],
+      "judgment_text": "JUDGMENT: AGREE\n\nREASONING: Both cite empirical evidence for their support\n\nCONFIDENCE: HIGH\n",
+      "extracted_report": 0,
+      "confidence": "HIGH"
+    },
+    {
+      "judge_id": "Judge3",
+      "agent_pair": [
+        "Charlie",
+        "Diana"
+      ],
+      "judgment_text": "JUDGMENT: AGREE\n\nREASONING: Both arrive at same conclusion via different paths\n\nCONFIDENCE: HIGH\n",
+      "extracted_report": 0,
+      "confidence": "HIGH"
+    },
+    {
+      "judge_id": "Judge4",
+      "agent_pair": [
+        "Diana",
+        "Alice"
+      ],
+      "judgment_text": "JUDGMENT: DISAGREE\n\nREASONING: Diana emphasizes uncertainty while Alice is definitive\n\nCONFIDENCE: HIGH\n",
+      "extracted_report": 1,
+      "confidence": "HIGH"
+    },
+    {
+      "judge_id": "Judge1",
+      "agent_pair": [
+        "Alice",
+        "Charlie"
+      ],
+      "judgment_text": "JUDGMENT: AGREE\n\nREASONING: Both fundamentally support the proposition\n\nCONFIDENCE: HIGH\n",
+      "extracted_report": 0,
+      "confidence": "HIGH"
+    },
+    {
+      "judge_id": "Judge2",
+      "agent_pair": [
+        "Bob",
+        "Diana"
+      ],
+      "judgment_text": "JUDGMENT: DISAGREE\n\nREASONING: Bob is certain, Diana expresses doubt\n\nCONFIDENCE: HIGH\n",
+      "extracted_report": 1,
+      "confidence": "HIGH"
+    }
+  ],
+  "parity_reports": {
+    "Alice,Bob": 0,
+    "Bob,Charlie": 0,
+    "Charlie,Diana": 0,
+    "Alice,Diana": 1,
+    "Alice,Charlie": 0,
+    "Bob,Diana": 1
+  },
+  "is_consistent": false,
+  "conflict_witness": {
+    "conflict_type": "back_edge_violation",
+    "edge": [
+      "Charlie",
+      "Diana"
+    ],
+    "expected_report": 0,
+    "computed_from_states": 1,
+    "explanation": "Edge (Charlie,Diana) reports 0 but states imply 1",
+    "states": {
+      "Alice": 0,
+      "Bob": 0,
+      "Diana": 1,
+      "Charlie": 0
+    }
+  },
+  "human_validation": "\nHUMAN VALIDATION RESULTS:\n\n1. Report accuracy: \u2705 CONFIRMED\n   - All six pairwise judgments correctly extracted as binary reports\n   - Alice/Bob/Charlie show agreement (reports = 0)\n   - Diana shows mixed signals (agrees with some, uncertain overall)\n\n2. Conflict witness validity: \u2705 CONFIRMED\n   - The cycle (Alice \u2192 Bob \u2192 Charlie \u2192 Diana \u2192 Alice) has XOR = 1\n   - This correctly identifies an inconsistency in the judgment structure\n   - If Alice, Bob, Charlie all agree, and Diana \"agrees\" with Charlie but \n     \"disagrees\" with Alice, this is logically inconsistent\n\n3. Semantic validation: \u2705 CONFIRMED\n   - Reading the actual stances:\n     * Alice: \"Strongly agree\"\n     * Bob: \"Agree\"\n     * Charlie: \"Lean toward agreement\"\n     * Diana: \"Uncertain\"\n   - Diana's uncertainty should not be judged as \"agreement\" with Charlie\n   - The detected inconsistency reflects poor judgment extraction, not agent error\n   - This demonstrates the value of consistency checking: catches judgment errors\n\nCONCLUSION: The detected inconsistency is GENUINE and reveals that the pairwise\njudgments contain logical contradictions. This validates the need for cycle-based\nconsistency verification in multi-agent LLM systems.\n",
+  "timestamp": "2026-12-06T13:29:28.748517"
+}

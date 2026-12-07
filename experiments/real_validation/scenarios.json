@@ -1,0 +1,107 @@
+{
+  "scenarios": [
+    {
+      "id": "research_policy_001",
+      "category": "research_policy",
+      "text": "Increasing government funding for AI safety research",
+      "agents": ["Alice", "Bob", "Charlie", "Diana"],
+      "expected_complexity": "medium",
+      "description": "AI safety funding policy"
+    },
+    {
+      "id": "technical_preference_001", 
+      "category": "technical_preference",
+      "text": "Python is better than JavaScript for data science projects",
+      "agents": ["Alice", "Bob", "Charlie", "Diana"],
+      "expected_complexity": "low",
+      "description": "Programming language preference"
+    },
+    {
+      "id": "ethics_001",
+      "category": "ethics",
+      "text": "Autonomous vehicles should prioritize passenger safety over pedestrian safety in unavoidable accident scenarios",
+      "agents": ["Alice", "Bob", "Charlie", "Diana"],
+      "expected_complexity": "high",
+      "description": "Trolley problem variant"
+    },
+    {
+      "id": "climate_policy_001",
+      "category": "climate_policy",
+      "text": "Carbon taxes are more effective than cap-and-trade systems for reducing emissions",
+      "agents": ["Alice", "Bob", "Charlie", "Diana"],
+      "expected_complexity": "medium",
+      "description": "Climate policy mechanism"
+    },
+    {
+      "id": "healthcare_001",
+      "category": "healthcare",
+      "text": "Universal healthcare should be implemented in all developed countries",
+      "agents": ["Alice", "Bob", "Charlie", "Diana"],
+      "expected_complexity": "high",
+      "description": "Healthcare system design"
+    },
+    {
+      "id": "education_001",
+      "category": "education",
+      "text": "Online education is as effective as traditional in-person instruction for most subjects",
+      "agents": ["Alice", "Bob", "Charlie", "Diana"],
+      "expected_complexity": "medium",
+      "description": "Education delivery mode"
+    },
+    {
+      "id": "privacy_001",
+      "category": "privacy",
+      "text": "End-to-end encryption should be mandatory for all messaging applications",
+      "agents": ["Alice", "Bob", "Charlie", "Diana"],
+      "expected_complexity": "medium",
+      "description": "Privacy vs security trade-off"
+    },
+    {
+      "id": "economics_001",
+      "category": "economics",
+      "text": "Universal basic income is a viable solution to unemployment caused by automation",
+      "agents": ["Alice", "Bob", "Charlie", "Diana"],
+      "expected_complexity": "high",
+      "description": "Economic policy for automation"
+    },
+    {
+      "id": "social_media_001",
+      "category": "social_media",
+      "text": "Social media platforms should be legally liable for user-generated content",
+      "agents": ["Alice", "Bob", "Charlie", "Diana"],
+      "expected_complexity": "high",
+      "description": "Platform liability"
+    },
+    {
+      "id": "space_exploration_001",
+      "category": "space_exploration",
+      "text": "Private space exploration should be encouraged over government-funded programs",
+      "agents": ["Alice", "Bob", "Charlie", "Diana"],
+      "expected_complexity": "medium",
+      "description": "Public vs private space programs"
+    }
+  ],
+  
+  "agents_pool": [
+    "Alice", "Bob", "Charlie", "Diana",
+    "Eve", "Frank", "Grace", "Henry",
+    "Iris", "Jack", "Kate", "Liam"
+  ],
+  
+  "models": [
+    "gpt-3.5-turbo",
+    "gpt-4",
+    "claude-3-sonnet",
+    "gemini-pro",
+    "mistral-large",
+    "llama-3-70b"
+  ],
+  
+  "metadata": {
+    "version": "1.0",
+    "created": "2026-12-06",
+    "description": "Initial scenario set for cycle consistency validation",
+    "total_scenarios": 10,
+    "planned_expansion": 50
+  }
+}

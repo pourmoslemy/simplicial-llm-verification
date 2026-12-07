@@ -1,0 +1,21 @@
+{
+  "platform": "python",
+  "app": "simplicial-llm",
+  "port": 8000,
+  "python": {
+    "version": "3.10"
+  },
+  "build": {
+    "commands": [
+      "pip install -r requirements.txt",
+      "pip install -e ."
+    ]
+  },
+  "run": {
+    "command": "python -m simplicial_llm.experiments.real_llm_runner"
+  },
+  "envs": {
+    "LIARA_AI_ENABLED": "true",
+    "EXPERIMENT_MODE": "production"
+  }
+}

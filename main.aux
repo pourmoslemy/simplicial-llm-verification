@@ -1,0 +1,308 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{xi2023rise,wang2023survey,du2023improving}
+\citation{fagin1995reasoning,van2007dynamic}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {1.1}Contributions}{3}{subsection.1.1}\protected@file@percent }
+\citation{xi2023rise,wang2023survey}
+\citation{guo2024llm,li2024survey}
+\citation{du2023improving,liang2023encouraging}
+\citation{du2023improving}
+\citation{liang2023encouraging}
+\citation{chen2024agentverse}
+\citation{sagallm2024}
+\citation{toolsharing2024}
+\citation{gardenfors1988knowledge,alchourron1985logic}
+\citation{fagin1995reasoning,van2007dynamic}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{4}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Multi-Agent LLM Systems}{4}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Belief Revision and Multi-Agent Consistency}{4}{subsection.2.2}\protected@file@percent }
+\citation{fagin1995reasoning}
+\citation{fisher1997formal}
+\citation{liu2025belief}
+\citation{thielscher2026belief}
+\citation{herlihy1999topology,herlihy2013distributed}
+\citation{herlihy1999topology}
+\citation{saks1988wait,goubault2021simplicial}
+\citation{goubault2021simplicial}
+\citation{consensus2021simplicial,rybicki2026approximate}
+\citation{rybicki2026approximate}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Topological Approaches to Distributed Systems}{5}{subsection.2.3}\protected@file@percent }
+\citation{rossi2006handbook}
+\citation{yokoo2000distributed}
+\citation{fisher1997formal,huang2026trust}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Constraint Satisfaction and Verification}{6}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Positioning Our Contribution}{6}{subsection.2.5}\protected@file@percent }
+\citation{munkres1984elements,hatcher2002algebraic}
+\citation{munkres1984elements,edelsbrunner2010computational}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Framework}{7}{section.3}\protected@file@percent }
+\newlabel{sec:framework}{{3}{7}{Framework}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Intuitive Overview}{7}{subsection.3.1}\protected@file@percent }
+\citation{munkres1984elements}
+\citation{hatcher2002algebraic}
+\citation{hatcher2002algebraic,munkres1984elements}
+\citation{herlihy1999topology,goubault2021simplicial}
+\citation{fagin1995reasoning,van2007dynamic}
+\citation{hatcher2002algebraic,munkres1984elements}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Preliminaries: Simplicial Complexes}{8}{subsection.3.2}\protected@file@percent }
+\newlabel{def:simplicial-complex}{{1}{8}{Abstract Simplicial Complex~\cite {munkres1984elements}}{definition.1}{}}
+\newlabel{def:full-complex}{{2}{8}{Full Simplicial Complex}{definition.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Parity Cochains and Consistency}{8}{subsection.3.3}\protected@file@percent }
+\newlabel{def:belief-cochain}{{3}{8}{Parity Belief Cochain}{definition.3}{}}
+\citation{hatcher2002algebraic}
+\citation{hatcher2002algebraic}
+\citation{munkres1984elements,edelsbrunner2008persistent}
+\citation{hatcher2002algebraic}
+\citation{herlihy2013distributed,goubault2021simplicial}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Coboundary Operator and Cocycle Condition}{9}{subsection.3.4}\protected@file@percent }
+\newlabel{def:coboundary}{{4}{9}{Coboundary Operator~\cite {hatcher2002algebraic}}{definition.4}{}}
+\newlabel{thm:consistency}{{1}{9}{Simplicial Parity Consistency Criterion}{theorem.1}{}}
+\citation{battiston2020networks,benson2016higher}
+\citation{fagin1995reasoning,fisher1997formal}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Detecting Higher-Order Parity Inconsistencies}{10}{subsection.3.5}\protected@file@percent }
+\newlabel{def:k-way}{{6}{10}{$k$-way Parity Inconsistency}{definition.6}{}}
+\newlabel{prop:dimension-detection}{{1}{10}{}{proposition.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Worked Example: Three-Agent XOR Constraint}{10}{subsection.3.6}\protected@file@percent }
+\citation{herlihy1999topology}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.7}Scope and Applicability}{11}{subsection.3.7}\protected@file@percent }
+\citation{xi2023rise,wang2023survey}
+\citation{zhou2026fragmentation,chen2024agentverse}
+\citation{gamma1995design}
+\citation{hohpe2003enterprise}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Architecture and Optimization}{12}{section.4}\protected@file@percent }
+\newlabel{sec:architecture}{{4}{12}{Architecture and Optimization}{section.4}{}}
+\newlabel{sec:optimization}{{4}{12}{Architecture and Optimization}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}System Architecture}{12}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.1}Architectural Design Patterns}{12}{subsubsection.4.1.1}\protected@file@percent }
+\citation{martin2003agile}
+\citation{xi2023rise}
+\citation{du2023improving,liang2023encouraging}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Three-layer system architecture: Core layer implements simplicial complex operations; Agent layer provides LLM provider abstractions; Orchestration layer coordinates multi-agent experiments and belief aggregation.}}{13}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:architecture}{{1}{13}{Three-layer system architecture: Core layer implements simplicial complex operations; Agent layer provides LLM provider abstractions; Orchestration layer coordinates multi-agent experiments and belief aggregation}{figure.caption.1}{}}
+\citation{chen2024agentverse}
+\citation{hatcher2002algebraic}
+\citation{fagin1995reasoning}
+\citation{herlihy2013distributed,edelsbrunner2010computational}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.2}Layer Specifications with Formal Contracts}{14}{subsubsection.4.1.2}\protected@file@percent }
+\citation{guo2024llm}
+\citation{nygard2018release}
+\citation{zhou2026fragmentation}
+\citation{de2008z3}
+\citation{hewitt1973universal,agha1986actors}
+\citation{hohpe2003enterprise,michelson2006event}
+\citation{newman2015building}
+\citation{chen2024agentverse}
+\citation{wu2023autogen}
+\citation{zhou2026fragmentation}
+\citation{herlihy2013distributed}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.3}Comparison with Related Architectural Paradigms}{16}{subsubsection.4.1.3}\protected@file@percent }
+\citation{guo2024llm}
+\citation{abelson1996structure,hutton1999functional}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.1.4}Concurrency and Thread Safety}{17}{subsubsection.4.1.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Computational Complexity Analysis}{17}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:complexity}{{4.2}{17}{Computational Complexity Analysis}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.2.1}Complexity Lower Bound}{17}{subsubsection.4.2.1}\protected@file@percent }
+\newlabel{prop:lower-bound}{{2}{17}{}{proposition.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Lazy Evaluation Strategy}{17}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:lazy}{{4.3}{17}{Lazy Evaluation Strategy}{subsection.4.3}{}}
+\citation{munkres1984elements}
+\citation{hatcher2002algebraic}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces Lazy Simplicial Verification}}{18}{algorithm.1}\protected@file@percent }
+\newlabel{alg:lazy}{{1}{18}{Lazy Simplicial Verification}{algorithm.1}{}}
+\citation{edelsbrunner2010computational}
+\citation{yokoo2000distributed}
+\citation{du2023improving,liang2023encouraging}
+\newlabel{thm:lazy-complexity}{{2}{19}{Lazy Evaluation Complexity}{theorem.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Intelligent Caching Architecture}{19}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:caching}{{4.4}{19}{Intelligent Caching Architecture}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.1}Three-Level Cache Hierarchy}{19}{subsubsection.4.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.2}Cache Coherence and Invalidation}{19}{subsubsection.4.4.2}\protected@file@percent }
+\citation{chen2024agentverse}
+\citation{fagin1995reasoning}
+\citation{rossi2006handbook}
+\citation{biere2009handbook}
+\citation{biere2009handbook}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Verification latency (seconds) on synthetic benchmarks: naive vs. optimized implementation. Experiments conducted on Intel i7-9700K (8 cores, 3.6GHz), 16GB RAM, Python 3.11.}}{20}{table.caption.2}\protected@file@percent }
+\newlabel{tab:performance}{{1}{20}{Verification latency (seconds) on synthetic benchmarks: naive vs. optimized implementation. Experiments conducted on Intel i7-9700K (8 cores, 3.6GHz), 16GB RAM, Python 3.11}{table.caption.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {4.4.3}Space Complexity Analysis}{20}{subsubsection.4.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Empirical Performance Evaluation}{20}{subsection.4.5}\protected@file@percent }
+\citation{hutton1999functional}
+\citation{hatcher2002algebraic}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Asymptotic complexity comparison for $n$-agent consistency verification}}{21}{table.caption.3}\protected@file@percent }
+\newlabel{tab:complexity-comparison}{{2}{21}{Asymptotic complexity comparison for $n$-agent consistency verification}{table.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Comparison with Alternative Approaches}{21}{subsection.4.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Architectural Principles for Scalability}{21}{subsection.4.7}\protected@file@percent }
+\citation{rossi2006handbook,gent1998symmetry}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Experimental Evaluation}{22}{section.5}\protected@file@percent }
+\newlabel{sec:experiments}{{5}{22}{Experimental Evaluation}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Synthetic Benchmark Validation}{22}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:synthetic}{{5.1}{22}{Synthetic Benchmark Validation}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.1}Benchmark Design Methodology}{22}{subsubsection.5.1.1}\protected@file@percent }
+\citation{kohavi1995study}
+\citation{fagin1995reasoning}
+\citation{rossi2006handbook}
+\citation{rossi2006handbook}
+\citation{xi2023rise,wang2023survey,chen2024agentverse}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Synthetic benchmark results across six parity inconsistency categories (61 tests total). Perfect recall: all ground-truth parity violations detected with zero false negatives.}}{23}{table.caption.4}\protected@file@percent }
+\newlabel{tab:synthetic}{{3}{23}{Synthetic benchmark results across six parity inconsistency categories (61 tests total). Perfect recall: all ground-truth parity violations detected with zero false negatives}{table.caption.4}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.2}Results: Detection Accuracy}{23}{subsubsection.5.1.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.1.3}Comparison with Baseline Methods}{23}{subsubsection.5.1.3}\protected@file@percent }
+\citation{yang2018hotpotqa,trivedi2022interleaving}
+\citation{dong2023self,qian2024chatdev}
+\citation{zhang2023building,dasgupta2023plan}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Detection comparison on 23 higher-order parity inconsistencies ($k \geq 3$): simplicial parity verification vs. pairwise checking and constraint propagation.}}{24}{table.caption.5}\protected@file@percent }
+\newlabel{tab:comparison}{{4}{24}{Detection comparison on 23 higher-order parity inconsistencies ($k \geq 3$): simplicial parity verification vs. pairwise checking and constraint propagation}{table.caption.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Real Multi-Agent LLM Experiments}{24}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:real-experiments}{{5.2}{24}{Real Multi-Agent LLM Experiments}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.1}Task Definitions and Protocols}{24}{subsubsection.5.2.1}\protected@file@percent }
+\citation{achiam2023gpt}
+\citation{bai2022constitutional}
+\citation{brown2001interval}
+\citation{brown2001interval}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.2}Experimental Protocol and Infrastructure}{25}{subsubsection.5.2.2}\protected@file@percent }
+\citation{dembo2010large}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Real LLM experiment results across 150 trials (50 per task). Parity inconsistency detection rates with 95\% confidence intervals computed via Wilson score method~\cite  {brown2001interval}. Latency measured on Intel i7-9700K, excluding LLM inference time.}}{26}{table.caption.6}\protected@file@percent }
+\newlabel{tab:real}{{5}{26}{Real LLM experiment results across 150 trials (50 per task). Parity inconsistency detection rates with 95\% confidence intervals computed via Wilson score method~\cite {brown2001interval}. Latency measured on Intel i7-9700K, excluding LLM inference time}{table.caption.6}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.3}Results and Statistical Analysis}{26}{subsubsection.5.2.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.2.4}Case Study: Multi-Hop Question Answering}{26}{subsubsection.5.2.4}\protected@file@percent }
+\newlabel{sec:case-study}{{5.2.4}{26}{Case Study: Multi-Hop Question Answering}{subsubsection.5.2.4}{}}
+\citation{fagin1995reasoning}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Visualization of 3-way inconsistency in multi-hop QA task. The simplicial complex shows beliefs of three agents (vertices) reasoning about ``What language is spoken in the country with most World Cup wins?'' Pairwise checks (1-simplices, edges) pass individually, but the 2-simplex (triangle) fails the cocycle condition, revealing global inconsistency.}}{27}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:case}{{2}{27}{Visualization of 3-way inconsistency in multi-hop QA task. The simplicial complex shows beliefs of three agents (vertices) reasoning about ``What language is spoken in the country with most World Cup wins?'' Pairwise checks (1-simplices, edges) pass individually, but the 2-simplex (triangle) fails the cocycle condition, revealing global inconsistency}{figure.caption.7}{}}
+\citation{du2023improving,liang2023encouraging}
+\citation{biere2009handbook}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Ablation Studies}{28}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:ablation}{{5.3}{28}{Ablation Studies}{subsection.5.3}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.1}Optimization Component Analysis}{28}{subsubsection.5.3.1}\protected@file@percent }
+\citation{yokoo2000distributed,shoham2008multiagent}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Verification latency vs. number of agents under four implementation variants: (1) Naive (explicit enumeration of all $2^n$ simplices), (2) Lazy evaluation only, (3) Caching only, (4) Full optimization (lazy + caching). Measurements averaged over 20 trials; shaded regions show 95\% confidence intervals. Full optimization achieves near-linear scaling up to $n=15$.}}{29}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:ablation_opt}{{3}{29}{Verification latency vs. number of agents under four implementation variants: (1) Naive (explicit enumeration of all $2^n$ simplices), (2) Lazy evaluation only, (3) Caching only, (4) Full optimization (lazy + caching). Measurements averaged over 20 trials; shaded regions show 95\% confidence intervals. Full optimization achieves near-linear scaling up to $n=15$}{figure.caption.8}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.2}Dimension Coverage vs. Detection Completeness}{29}{subsubsection.5.3.2}\protected@file@percent }
+\citation{yokoo2000distributed}
+\citation{dembo2010large}
+\citation{herlihy2013distributed}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Detection rate vs. maximum simplex dimension checked. Experiment conducted on 23 higher-order benchmarks (3-way and 4+ way inconsistencies). Checking up to dimension $k$ is necessary and sufficient to detect all $k$-way inconsistencies, confirming Theorem~\ref {thm:consistency}.}}{30}{table.caption.9}\protected@file@percent }
+\newlabel{tab:dimension}{{6}{30}{Detection rate vs. maximum simplex dimension checked. Experiment conducted on 23 higher-order benchmarks (3-way and 4+ way inconsistencies). Checking up to dimension $k$ is necessary and sufficient to detect all $k$-way inconsistencies, confirming Theorem~\ref {thm:consistency}}{table.caption.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Detection robustness across belief aggregation functions on Real LLM experiments (150 trials). All functions yield high detection rates, confirming that consistency verification is robust to aggregation choice.}}{30}{table.caption.10}\protected@file@percent }
+\newlabel{tab:aggregation}{{7}{30}{Detection robustness across belief aggregation functions on Real LLM experiments (150 trials). All functions yield high detection rates, confirming that consistency verification is robust to aggregation choice}{table.caption.10}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {5.3.3}Belief Aggregation Function Sensitivity}{30}{subsubsection.5.3.3}\protected@file@percent }
+\citation{fagin1995reasoning,van2007dynamic}
+\citation{yokoo2000distributed,shoham2008multiagent}
+\citation{du2023improving,liang2023encouraging}
+\citation{biere2009handbook,de2008z3}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{31}{section.6}\protected@file@percent }
+\newlabel{sec:discussion}{{6}{31}{Discussion}{section.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Theoretical and Practical Contributions}{31}{subsection.6.1}\protected@file@percent }
+\citation{rossi2006handbook}
+\citation{herlihy2013distributed,raft2014}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Comparison with Related Verification Paradigms}{32}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Limitations and Mitigation Strategies}{32}{subsection.6.3}\protected@file@percent }
+\newlabel{sec:limitations}{{6.3}{32}{Limitations and Mitigation Strategies}{subsection.6.3}{}}
+\citation{openai2024structured}
+\citation{dembo2010large}
+\citation{li2023metaagents}
+\citation{herlihy2013distributed}
+\citation{boissonnat2018geometric}
+\citation{goubault2021simplicial}
+\citation{edelsbrunner2008persistent}
+\citation{shi2014fuzzy}
+\citation{bansal2021does}
+\citation{kairouz2021advances}
+\citation{khaleghi2013multisensor}
+\citation{beniiche2020comparative}
+\citation{hansson1999textbook}
+\citation{tennenholtz2004program}
+\citation{herlihy1999topology}
+\citation{wu2023autogen}
+\citation{langchain2023}
+\citation{crewai2024}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Broader Impacts and Future Directions}{34}{subsection.6.4}\protected@file@percent }
+\citation{chen2024agentverse}
+\citation{du2023improving,liang2023encouraging}
+\citation{qian2024chatdev}
+\citation{boiko2023autonomous}
+\citation{feng2023dense}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{35}{section.7}\protected@file@percent }
+\newlabel{sec:conclusion}{{7}{35}{Conclusion}{section.7}{}}
+\citation{edelsbrunner2008persistent}
+\citation{hansson1999textbook}
+\citation{tennenholtz2004program}
+\bibstyle{plainnat}
+\bibdata{references}
+\bibcite{abelson1996structure}{{1}{1996}{{Abelson et~al.}}{{Abelson, Sussman, and Sussman}}}
+\bibcite{achiam2023gpt}{{2}{2023}{{Achiam et~al.}}{{Achiam, Adler, Agarwal, et~al.}}}
+\bibcite{agha1986actors}{{3}{1986}{{Agha}}{{}}}
+\bibcite{alchourron1985logic}{{4}{1985}{{Alchourr{\'o}n et~al.}}{{Alchourr{\'o}n, G{\"a}rdenfors, and Makinson}}}
+\bibcite{bai2022constitutional}{{5}{2022}{{Bai et~al.}}{{Bai, Kadavath, Kundu, et~al.}}}
+\bibcite{bansal2021does}{{6}{2021}{{Bansal et~al.}}{{Bansal, Wu, Zhou, et~al.}}}
+\bibcite{battiston2020networks}{{7}{2020}{{Battiston et~al.}}{{Battiston, Cencetti, Iacopini, Latora, Lucas, Patania, Young, and Petri}}}
+\bibcite{beniiche2020comparative}{{8}{2020}{{Beniiche}}{{}}}
+\bibcite{benson2016higher}{{9}{2016}{{Benson et~al.}}{{Benson, Gleich, and Leskovec}}}
+\bibcite{biere2009handbook}{{10}{2009}{{Biere et~al.}}{{Biere, Heule, van Maaren, and Walsh}}}
+\bibcite{boiko2023autonomous}{{11}{2023}{{Boiko et~al.}}{{Boiko, MacKnight, Kline, and Gomes}}}
+\bibcite{boissonnat2018geometric}{{12}{2018}{{Boissonnat et~al.}}{{Boissonnat, Chazal, and Yvinec}}}
+\bibcite{brown2001interval}{{13}{2001}{{Brown et~al.}}{{Brown, Cai, and DasGupta}}}
+\bibcite{sagallm2024}{{14}{2024}{{Chang et~al.}}{{}}}
+\bibcite{chen2024agentverse}{{15}{2024}{{Chen et~al.}}{{Chen, Su, Zuo, Yang, Yuan, Qian, Chan, Qin, Lu, Xie, et~al.}}}
+\bibcite{crewai2024}{{16}{2024}{{CrewAI Team}}{{}}}
+\bibcite{dasgupta2023plan}{{17}{2023}{{Dasgupta et~al.}}{{Dasgupta, Schrittwieser, Hamrick, et~al.}}}
+\bibcite{de2008z3}{{18}{2008}{{De~Moura and Bj{\o }rner}}{{}}}
+\bibcite{dembo2010large}{{19}{2010}{{Dembo and Zeitouni}}{{}}}
+\bibcite{dong2023self}{{20}{2023}{{Dong et~al.}}{{Dong, Jiang, Jin, and Li}}}
+\bibcite{du2023improving}{{21}{2023}{{Du et~al.}}{{Du, Li, Torralba, Tenenbaum, and Mordatch}}}
+\bibcite{edelsbrunner2008persistent}{{22}{2008}{{Edelsbrunner and Harer}}{{}}}
+\bibcite{edelsbrunner2010computational}{{23}{2010}{{Edelsbrunner and Harer}}{{}}}
+\bibcite{fagin1995reasoning}{{24}{1995}{{Fagin et~al.}}{{Fagin, Halpern, Moses, and Vardi}}}
+\bibcite{feng2023dense}{{25}{2023}{{Feng et~al.}}{{Feng, Sun, Yan, Zhu, Zou, Shen, and Liu}}}
+\bibcite{fisher1997formal}{{26}{1997}{{Fisher}}{{}}}
+\bibcite{gamma1995design}{{27}{1995}{{Gamma et~al.}}{{Gamma, Helm, Johnson, and Vlissides}}}
+\bibcite{gardenfors1988knowledge}{{28}{1988}{{G{\"a}rdenfors}}{{}}}
+\bibcite{gent1998symmetry}{{29}{1998}{{Gent et~al.}}{{Gent, Harvey, and Kelsey}}}
+\bibcite{consensus2021simplicial}{{30}{2021}{{Ghorbanchian et~al.}}{{Ghorbanchian, Restrepo, Torres, and Bianconi}}}
+\bibcite{goubault2021simplicial}{{31}{2021}{{Goubault et~al.}}{{Goubault, Ledent, and Rajsbaum}}}
+\bibcite{guo2024llm}{{32}{2024}{{Guo et~al.}}{{Guo, Chen, Wang, Chang, Pei, Chawla, Wiest, and Zhang}}}
+\bibcite{hansson1999textbook}{{33}{1999}{{Hansson}}{{}}}
+\bibcite{hatcher2002algebraic}{{34}{2002}{{Hatcher}}{{}}}
+\bibcite{herlihy1999topology}{{35}{1999}{{Herlihy and Shavit}}{{}}}
+\bibcite{herlihy2013distributed}{{36}{2013}{{Herlihy et~al.}}{{Herlihy, Kozlov, and Rajsbaum}}}
+\bibcite{hewitt1973universal}{{37}{1973}{{Hewitt et~al.}}{{Hewitt, Bishop, and Steiger}}}
+\bibcite{hohpe2003enterprise}{{38}{2003}{{Hohpe and Woolf}}{{}}}
+\bibcite{huang2026trust}{{39}{2026}{{Huang et~al.}}{{Huang, Li, and Zhang}}}
+\bibcite{hutton1999functional}{{40}{1999}{{Hutton}}{{}}}
+\bibcite{kairouz2021advances}{{41}{2021}{{Kairouz et~al.}}{{Kairouz, McMahan, Avent, et~al.}}}
+\bibcite{khaleghi2013multisensor}{{42}{2013}{{Khaleghi et~al.}}{{Khaleghi, Khamis, Karray, and Razavi}}}
+\bibcite{kohavi1995study}{{43}{1995}{{Kohavi et~al.}}{{}}}
+\bibcite{langchain2023}{{44}{2023}{{LangChain Team}}{{}}}
+\bibcite{li2024survey}{{45}{2024}{{Li et~al.}}{{Li, Tang, Zhao, Liu, Chen, Li, Li, and Zhu}}}
+\bibcite{li2023metaagents}{{46}{2023}{{Li et~al.}}{{Li, Zhang, and Sun}}}
+\bibcite{liang2023encouraging}{{47}{2023}{{Liang et~al.}}{{Liang, He, Jiao, Wang, Wang, Wang, Yang, Tu, and Shi}}}
+\bibcite{liu2025belief}{{48}{2025}{{Liu et~al.}}{{Liu, Wang, and Liu}}}
+\bibcite{martin2003agile}{{49}{2003}{{Martin}}{{}}}
+\bibcite{michelson2006event}{{50}{2006}{{Michelson}}{{}}}
+\bibcite{munkres1984elements}{{51}{1984}{{Munkres}}{{}}}
+\bibcite{newman2015building}{{52}{2015}{{Newman}}{{}}}
+\bibcite{nygard2018release}{{53}{2018}{{Nygard}}{{}}}
+\bibcite{raft2014}{{54}{2014}{{Ongaro and Ousterhout}}{{}}}
+\bibcite{openai2024structured}{{55}{2024}{{OpenAI}}{{}}}
+\bibcite{qian2024chatdev}{{56}{2024}{{Qian et~al.}}{{Qian, Liu, Fu, et~al.}}}
+\bibcite{rossi2006handbook}{{57}{2006}{{Rossi et~al.}}{{Rossi, Van~Beek, and Walsh}}}
+\bibcite{rybicki2026approximate}{{58}{2026}{{Rybicki and Suomela}}{{}}}
+\bibcite{saks1988wait}{{59}{1993}{{Saks and Zaharoglou}}{{}}}
+\bibcite{shi2014fuzzy}{{60}{2014}{{Shi and Hua}}{{}}}
+\bibcite{shoham2008multiagent}{{61}{2008}{{Shoham and Leyton-Brown}}{{}}}
+\bibcite{tennenholtz2004program}{{62}{2004}{{Tennenholtz}}{{}}}
+\bibcite{thielscher2026belief}{{63}{2026}{{Thielscher and Zhang}}{{}}}
+\bibcite{trivedi2022interleaving}{{64}{2022}{{Trivedi et~al.}}{{Trivedi, Balasubramanian, Khot, and Sabharwal}}}
+\bibcite{van2007dynamic}{{65}{2007}{{Van~Ditmarsch et~al.}}{{Van~Ditmarsch, Van Der~Hoek, and Kooi}}}
+\bibcite{wang2023survey}{{66}{2023}{{Wang et~al.}}{{Wang, Ma, Feng, Zhang, Yang, Zhang, Chen, Tang, Chen, Lin, et~al.}}}
+\bibcite{wu2023autogen}{{67}{2023}{{Wu et~al.}}{{Wu, Bansal, Zhang, et~al.}}}
+\bibcite{xi2023rise}{{68}{2023}{{Xi et~al.}}{{Xi, Chen, Guo, He, Ding, Hong, Zhang, Wang, Jin, Zhou, et~al.}}}
+\bibcite{yang2018hotpotqa}{{69}{2018}{{Yang et~al.}}{{Yang, Qi, Zhang, et~al.}}}
+\bibcite{yokoo2000distributed}{{70}{2000}{{Yokoo}}{{}}}
+\bibcite{zhang2023building}{{71}{2023}{{Zhang et~al.}}{{Zhang, Du, Shan, et~al.}}}
+\bibcite{toolsharing2024}{{72}{2024}{{Zhang et~al.}}{{Zhang, Liu, and Chen}}}
+\bibcite{zhou2026fragmentation}{{73}{2026}{{Zhou et~al.}}{{Zhou, Chen, Wang, Liu, and Li}}}
+\gdef \@abspage@last{42}

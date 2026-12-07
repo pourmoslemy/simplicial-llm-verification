@@ -1,0 +1,53 @@
+\documentclass{article}
+\usepackage{tikz}
+\usetikzlibrary{shapes,positioning,calc}
+\pagestyle{empty}
+
+\begin{document}
+\begin{tikzpicture}[
+    agent/.style={circle, draw, fill=blue!20, minimum size=2em, font=\small},
+    belief/.style={rectangle, draw, fill=green!20, text width=8em, font=\tiny, align=center},
+    inconsistent/.style={rectangle, draw=red, fill=red!20, text width=8em, font=\tiny, align=center, line width=1.5pt}
+]
+
+% Title
+\node[font=\large\bfseries] at (3, 5.5) {Multi-Hop QA: 3-Way Inconsistency};
+
+% Question
+\node[text width=12cm, align=center, font=\small] at (3, 4.8) {
+    \textit{``What language is spoken in the country with the most World Cup wins?''}
+};
+
+% Agents
+\node[agent] (a1) at (0, 3) {A1};
+\node[agent] (a2) at (3, 3) {A2};
+\node[agent] (a3) at (6, 3) {A3};
+
+% Individual beliefs
+\node[belief, below=0.5cm of a1] (b1) {``Brazil won the most World Cups'' (5 wins)};
+\node[belief, below=0.5cm of a2] (b2) {``Brazil's official language is Portuguese''};
+\node[inconsistent, below=0.5cm of a3] (b3) {``The country with most World Cups speaks Spanish''};
+
+% Pairwise checks
+\draw[->, thick, green!60!black] (a1) -- (a2) node[midway, above, font=\tiny] {✓ Consistent};
+\draw[->, thick, green!60!black] (a2) -- (a3) node[midway, above, font=\tiny] {✓ Consistent};
+\draw[->, thick, green!60!black] (a1) to[bend left=20] (a3) node[midway, above, font=\tiny] {✓ Consistent};
+
+% 3-way inconsistency
+\coordinate (center) at (3, 2.5);
+\draw[red, line width=2pt, dashed] (a1) -- (center) -- (a2) -- cycle;
+\draw[red, line width=2pt, dashed] (a2) -- (center) -- (a3) -- cycle;
+\draw[red, line width=2pt, dashed] (a3) -- (center) -- (a1) -- cycle;
+
+\node[font=\small\bfseries, red] at (3, 1.8) {3-way Inconsistency Detected};
+\node[font=\tiny, text width=10cm, align=center] at (3, 1.3) {
+    All pairwise checks pass, but the global coalition is inconsistent:\\
+    Agent 3 contradicts the logical combination of Agents 1 and 2
+};
+
+% Legend
+\node[font=\small\bfseries] at (3, 0.5) {Detection:};
+\node[font=\small] at (3, 0.1) {Pairwise: ✗ (missed)  |  Simplicial: ✓ (detected)};
+
+\end{tikzpicture}
+\end{document}
